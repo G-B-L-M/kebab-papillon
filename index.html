@@ -1,0 +1,1766 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebab Papillon · Cuisine familiale turque, 8 rue Mouffetard Paris 5</title>
+<meta name="description" content="Kebab, adana, mezzés et baklava faits sur place, rue Mouffetard. 4,9/5 sur 356 avis. Sur place, à emporter, traiteur. Ouvert jusqu’à 2h le week-end.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://g-b-l-m.github.io/kebab-papillon/">
+<meta name="theme-color" content="#141215">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Kebab Papillon · 8 rue Mouffetard, Paris 5">
+<meta property="og:description" content="Cuisine familiale turque au cœur du Quartier Latin. 4,9/5 sur 356 avis.">
+<meta property="og:url" content="https://g-b-l-m.github.io/kebab-papillon/">
+<meta property="og:image" content="https://g-b-l-m.github.io/kebab-papillon/assets/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141215'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' font-weight='700' fill='%23E2622C' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
+<style>
+:root{
+  --ink:#141215;
+  --ink-2:#1D1A1E;
+  --ink-3:#252025;
+  --ember:#E2622C;        /* koyu zeminde METIN icin : 5,4:1 */
+  --ember-lit:#F5854A;
+  --cta:#C9501C;          /* dolgu dugme : beyaz yaziyla 4,5:1 */
+  --cta-hover:#B0430F;    /* uzerine gelince kontrast artar : 5,8:1 */
+  --tile:#B5352C;
+  --brass:#C9A227;
+  --cream:#F5EDE4;
+  --muted:rgba(245,237,228,.60);
+  --line:rgba(201,162,39,.20);
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --pad:clamp(1.25rem,5vw,4rem);
+  --r:10px;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.9);
+}
+*,*::before,*::after{box-sizing:border-box}
+/* fond sombre : les barres de défilement et les contrôles natifs suivent */
+:root{color-scheme:dark}
+/* pas de délai de 300 ms au tap, et une réaction choisie plutôt que le bleu par défaut */
+a,button,summary,[tabindex]{touch-action:manipulation;-webkit-tap-highlight-color:rgba(226,98,44,.18)}
+/* la barre haute est collante : sans ça une ancre pose le titre dessous */
+:target,section[id],main[id]{scroll-margin-top:5rem}
+html{-webkit-text-size-adjust:100%}
+/* Pas de overflow-x ici. Il était sur <body> et transformait le corps en boîte
+   de défilement, ce qui cassait toutes les ancres, lien d'évitement compris.
+   Rien ne déborde horizontalement, le masque ne servait à rien. Si un jour
+   quelque chose déborde, on corrige la cause, pas le symptôme. */
+/* pas de scroll-behavior:smooth : la page est pilotée au défilement (héros
+   image par image, rail horizontal) et l'animation douce s'annulait toute
+   seule, ce qui rendait chaque ancre inopérante. Les sauts sont gérés en JS. */
+body{
+  margin:0;background:var(--ink);color:var(--cream);
+  font-family:var(--body);font-size:1.0625rem;line-height:1.7;font-weight:300;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;line-height:1.06;margin:0;letter-spacing:-.012em;
+  text-wrap:balance}
+p{text-wrap:pretty}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block;height:auto}
+:focus-visible{outline:2px solid var(--ember-lit);outline-offset:3px;border-radius:3px}
+
+/* grain */
+body::after{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap{max-width:72rem;margin-inline:auto;padding-inline:var(--pad)}
+.eyebrow{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember);font-weight:500;margin:0}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--cta);color:#fff;padding:.75rem 1.15rem}
+.skip:focus{left:0}
+
+/* motif çini · tiré de l'enseigne et du panneau au-dessus de la cuisine */
+.tile-band{
+  height:14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23B5352C' stroke-width='1.4'%3E%3Cpath d='M30 5 L36.5 17 L49 11 L43 23.5 L55 30 L43 36.5 L49 49 L36.5 43 L30 55 L23.5 43 L11 49 L17 36.5 L5 30 L17 23.5 L11 11 L23.5 17 Z'/%3E%3Ccircle cx='30' cy='30' r='5.5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:26px 26px;opacity:.5;
+}
+
+/* ornement papillon */
+.orn{display:flex;align-items:center;gap:.9rem;margin:.9rem 0 0}
+.orn::before,.orn::after{content:"";height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);flex:1}
+.orn svg{width:19px;height:19px;color:var(--ember);flex:none;opacity:.9}
+
+/* ---------- boutons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55em;
+  padding:.92rem 1.5rem;border-radius:2px;font-weight:500;font-size:.86rem;
+  letter-spacing:.09em;text-transform:uppercase;text-decoration:none;
+  border:1px solid transparent;white-space:nowrap;cursor:pointer;
+  transition:transform .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease;
+}
+.ic{width:1.05em;height:1.05em;flex:none}
+.btn--ember{background:var(--cta);color:#fff;border-color:var(--cta)}
+.btn--ember:hover{background:var(--cta-hover);border-color:var(--cta-hover);transform:translateY(-2px)}
+.btn--line{border-color:var(--line);color:var(--cream);background:transparent}
+.btn--line:hover{border-color:var(--brass);color:var(--brass);transform:translateY(-2px)}
+.btn--wa{border-color:#25D366;color:#5BE58F;background:transparent}
+.btn--wa:hover{background:#0E7A40;border-color:#0E7A40;color:#fff;transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+
+/* ---------- barre haute ---------- */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(20,18,21,.80);
+  backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);
+  border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+.topbar.is-stuck{border-bottom-color:var(--line);background:rgba(20,18,21,.94)}
+.topbar__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;min-width:0}
+.brand>svg{width:26px;height:26px;color:var(--ember);flex:none}
+.brand b{font-family:var(--display);font-weight:700;font-size:1.32rem;letter-spacing:.01em;white-space:nowrap}
+.brand span span{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.topbar__act{display:flex;align-items:center;gap:.55rem;flex:none}
+/* raccourcis : sans ça la carte est enterrée sous six panneaux plein écran */
+.topbar__nav{display:flex;gap:1.15rem;margin-left:auto;margin-right:1rem;flex:none}
+.topbar__nav a{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;padding-block:.35rem;position:relative;
+  transition:color .25s ease}
+.topbar__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--brass);transform:scaleX(0);transform-origin:left;
+  transition:transform .25s cubic-bezier(.22,.7,.3,1)}
+.topbar__nav a:hover,.topbar__nav a:focus-visible{color:var(--cream)}
+.topbar__nav a:hover::after,.topbar__nav a:focus-visible::after{transform:scaleX(1)}
+@media(max-width:30rem){.topbar__nav{gap:.85rem;margin-right:.7rem}
+  .topbar__nav a{font-size:.68rem;letter-spacing:.1em}}
+.topbar .btn{padding:.65rem 1.05rem;font-size:.74rem}
+
+.lang{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden;flex:none}
+.lang button{background:transparent;border:0;color:var(--muted);font-family:var(--body);
+  font-size:.7rem;letter-spacing:.12em;font-weight:500;padding:.5rem .6rem;cursor:pointer;transition:.2s}
+.lang button[aria-pressed="true"]{background:var(--cta);color:#fff}
+.lang button:hover:not([aria-pressed="true"]){color:var(--cream)}
+
+@media(max-width:56rem){.brand span span{display:none}}
+@media(max-width:47.5rem){.topbar__act .btn{display:none}}
+
+/* ---------- état ouvert / fermé ---------- */
+.status{display:inline-flex;align-items:center;gap:.55em;font-size:.76rem;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:500;border:1px solid var(--line);border-radius:2rem;
+  padding:.42rem 1rem;background:rgba(20,18,21,.55);backdrop-filter:blur(6px)}
+.status__dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex:none}
+.status.is-open .status__dot{background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.18)}
+.status.is-open{color:#9BF0BC;border-color:rgba(74,222,128,.34)}
+.status.is-shut .status__dot{background:var(--tile)}
+.status.is-shut{color:rgba(245,237,228,.72)}
+
+/* ---------- héros ---------- */
+/* ---------- héros : la scène ---------- */
+/* Trois mises en scène, une seule par visiteur : défilement image par image sur
+   grand écran, boucle silencieuse sur téléphone, affiche fixe si le visiteur
+   demande moins de mouvement. Le JS écrit le mode sur <body data-hero>.
+   L'état par défaut, écrit ici, est la mise en page posée : si le JS ne tourne
+   pas du tout, le héros reste un héros et non un écran vide. */
+.hero{position:relative;padding:0}
+.stage{position:relative;min-height:calc(100svh - 3.9rem);overflow:hidden;
+  display:flex;align-items:flex-end}
+.stage>.poster,.stage>video{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;object-position:center 55%}
+.poster{background-size:cover;background-position:center 55%;background-color:var(--ink);z-index:0}
+.stage>video{z-index:1;opacity:0;transition:opacity .9s ease}
+.stage.video-ready #scrub,.stage.loop-ready #hloop{opacity:1}
+.scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(20,18,21,.72) 0%,rgba(20,18,21,.22) 26%,
+    rgba(20,18,21,.55) 62%,rgba(20,18,21,.96) 100%)}
+
+/* l'anneau de chargement : une attente honnête, jamais un écran vide */
+.ring{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;
+  z-index:4;color:var(--ember);transform:rotate(-90deg);opacity:0;transition:opacity .5s ease}
+body[data-hero="scrub"] .ring{opacity:.85}
+.stage.video-ready .ring,.stage.loop-ready .ring,.stage.video-failed .ring{opacity:0}
+
+/* mise en page posée : les bandes se suivent, la première porte le titre,
+   les suivantes deviennent du texte courant */
+.beats{position:relative;z-index:3;width:100%;padding-block:clamp(2.6rem,8vw,5.5rem)}
+.beat{opacity:1}
+.beat>*{transform:translateY(calc((1 - var(--k,1)) * 26px))}
+.beat+.beat{margin-top:1.3rem}
+.beat .kick{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--ember);font-weight:500;margin:0 0 .9em}
+.beat .h{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:-.012em;
+  font-size:clamp(2.5rem,8.5vw,4rem);max-width:16ch;margin:0}
+.beat .h em{font-style:italic;color:var(--ember-lit);font-weight:400}
+.beat+.beat .h{font-family:var(--body);font-weight:300;letter-spacing:0;line-height:1.7;
+  font-size:clamp(1.02rem,4.4vw,1.22rem);color:var(--muted);max-width:44ch}
+.beat .lede{margin-top:.9em;font-size:clamp(1rem,1.7vw,1.2rem);color:var(--muted);max-width:42ch}
+.beat .row{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
+.beat .meta{margin-top:1.4em;font-size:.8rem;letter-spacing:.05em;color:var(--muted);
+  display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.4rem}
+.beat .meta b{color:var(--brass);font-weight:500}
+.beat>*{animation:rise 1s cubic-bezier(.22,.7,.3,1) backwards}
+.beat:nth-child(2)>*{animation-delay:.12s}
+.beat:nth-child(3)>*{animation-delay:.24s}
+
+/* l'invitation à descendre : seulement quand il y a un parcours à descendre */
+.chev{display:none;position:absolute;left:50%;bottom:1.5rem;transform:translateX(-50%);z-index:4;
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);
+  transition:opacity .5s ease;pointer-events:none}
+body[data-hero="scrub"] .chev{display:block}
+.chev::after{content:"";display:block;width:1px;height:26px;margin:.7rem auto 0;
+  background:linear-gradient(180deg,var(--ember),transparent);
+  animation:chevpulse 2.4s ease-in-out infinite}
+@keyframes chevpulse{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* le parcours : la scène s'épingle, les bandes se superposent sur une seule
+   case de grille et le défilement en allume une pendant qu'il éteint l'autre */
+body[data-hero="scrub"] .hero{height:420vh}
+body[data-hero="scrub"] .stage{position:sticky;top:0;height:100svh;min-height:0}
+body[data-hero="scrub"] .beats{display:grid;padding-bottom:clamp(4.5rem,9vw,7rem)}
+body[data-hero="scrub"] .beat{grid-area:1/1;align-self:end;opacity:0;margin-top:0;
+  will-change:opacity}
+body[data-hero="scrub"] .beat>*{animation:none}
+body[data-hero="scrub"] .beat+.beat .h{font-family:var(--display);font-weight:600;
+  letter-spacing:-.012em;line-height:1.04;color:var(--cream);max-width:16ch}
+@media(min-width:62rem){
+  body[data-hero="scrub"] .beat>*{max-width:42rem}
+  body[data-hero="scrub"] .beat .h{font-size:clamp(2.3rem,3.5vw,3.4rem);max-width:26ch}
+  .scrim{background:
+    linear-gradient(90deg,rgba(20,18,21,.94) 0%,rgba(20,18,21,.72) 34%,rgba(20,18,21,.12) 66%,rgba(20,18,21,0) 100%),
+    linear-gradient(180deg,rgba(20,18,21,.55) 0%,rgba(20,18,21,.05) 30%,rgba(20,18,21,.42) 72%,rgba(20,18,21,.92) 100%)}
+}
+
+/* chaque mode ne télécharge que son propre fichier */
+body[data-hero="scrub"] #hloop,body[data-hero="loop"] #scrub{display:none}
+body[data-hero="still"] #scrub,body[data-hero="still"] #hloop{display:none}
+
+/* titre lu par les lecteurs d'écran : le titre visible vit dans les bandes */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+  clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- bandeau ---------- */
+.strip{background:var(--ink-2);border-block:1px solid var(--line)}
+.strip ul{list-style:none;margin:0;padding:1.1rem 0;display:flex;flex-wrap:wrap;
+  gap:.7rem 2.4rem;justify-content:center;font-size:.79rem;letter-spacing:.05em;color:var(--muted)}
+.strip li{position:relative;padding-left:1em}
+.strip li::before{content:"";position:absolute;left:0;top:.66em;width:4px;height:4px;
+  background:var(--ember);transform:rotate(45deg)}
+.strip b{color:var(--cream);font-weight:500}
+
+/* ---------- sections ---------- */
+section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
+.head{max-width:50ch;margin-bottom:clamp(2rem,4.5vw,3.2rem)}
+.head h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-top:.22em}
+.head p{color:var(--muted);margin-top:1em}
+
+/* ---------- incontournables : panneaux cinématiques empilés ---------- */
+.sigs{padding:0}
+.sig{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  display:flex;align-items:flex-end;background:var(--ink)}
+.sig__bg{position:absolute;inset:0;z-index:0}
+.sig__bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%;
+  animation:sigzoom 26s ease-in-out infinite alternate}
+/* la broche est filmée en vertical : plein cadre sur téléphone, posée à droite
+   sur grand écran. Le panneau passe au noir pour que la bande latérale disparaisse. */
+.sig--v{background:#000}
+.sig__v{width:100%;height:100%;object-fit:cover;object-position:center 48%;background:#000}
+/* la broche est dans le tiers haut du cadre : sans ce recadrage on ne voit que la salade */
+.sig__bg img.sig__im--adana{object-position:center 58%}
+@media(min-width:62rem){
+  .sig__v{object-fit:contain;object-position:78% center}
+}
+/* Certains plats sont photographiés d'en haut, l'assiette est ronde. Recadrés en
+   16/9 ils perdent le plat lui-même. On les pose entiers à droite, sur le noir,
+   comme la broche : le texte garde la gauche et l'assiette reste lisible. */
+.sig--pose{background:#000}
+@media(min-width:62rem){
+  .sig--pose .sig__bg img{object-fit:contain;object-position:88% center;animation:none}
+}
+@keyframes sigzoom{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.sig__bg::after{content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(20,18,21,.62) 0%,rgba(20,18,21,.10) 34%,rgba(20,18,21,.55) 78%,rgba(20,18,21,.93) 100%),
+    linear-gradient(90deg,rgba(20,18,21,.92) 0%,rgba(20,18,21,.54) 40%,rgba(20,18,21,0) 76%)}
+.sig__in{position:relative;z-index:2;width:100%;padding-block:clamp(2.6rem,7vw,5rem)}
+.sig__k{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember);font-weight:500}
+.sig h2{font-size:clamp(2.6rem,7.5vw,5.4rem);margin-top:.12em;line-height:.95}
+.sig__d{color:var(--muted);margin-top:.9em;max-width:38ch;font-size:clamp(.98rem,1.6vw,1.14rem)}
+.sig__p{font-family:var(--display);font-size:clamp(2rem,4.5vw,2.9rem);font-weight:600;
+  color:var(--brass);margin-top:.34em;line-height:1}
+.sig .btn{margin-top:1.5rem}
+
+/* ---------- commander direct ---------- */
+.direct{background:linear-gradient(165deg,var(--ink-2) 0%,var(--ink) 100%);border-block:1px solid var(--line)}
+.direct__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1.1rem;margin-top:2rem}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;background:rgba(245,237,228,.022);
+  transition:border-color .25s,transform .25s,background-color .25s}
+.card:hover{border-color:var(--ember);transform:translateY(-3px);background:rgba(226,98,44,.06)}
+.card__ic{width:2.7rem;height:2.7rem;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;color:var(--ember);margin-bottom:1.1rem}
+.card__ic svg{width:1.25rem;height:1.25rem}
+.card h3{font-size:1.5rem;margin-bottom:.35em}
+.card p{font-size:.92rem;color:var(--muted)}
+.card .btn{margin-top:1.3rem}
+
+/* ---------- bande d'ambiance ---------- */
+.band{position:relative;height:62vh;height:62svh;min-height:20rem;overflow:hidden;padding:0}
+.band img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.band::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,18,21,.62) 0%,rgba(20,18,21,.18) 42%,rgba(20,18,21,.94) 100%)}
+.band__in{position:absolute;inset:auto 0 0 0;z-index:2;padding-block:clamp(1.8rem,5vw,3.4rem)}
+.band__in p{font-family:var(--display);font-style:italic;font-size:clamp(1.3rem,3.2vw,2.2rem);
+  line-height:1.3;max-width:26ch}
+
+/* ---------- carte ---------- */
+.menu-group{margin-top:clamp(2.4rem,5vw,3.6rem)}
+.menu-group:first-of-type{margin-top:0}
+.menu-group__head{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.4rem}
+.menu-group__head h3{font-size:1.7rem;white-space:nowrap;color:var(--brass)}
+.menu-group__head span{flex:1;height:1px;background:var(--line)}
+/* colonne de prix : les chiffres doivent s'aligner verticalement */
+.dish__pr,.sig__p,.shot__pr,.strip b,.beat .meta b{font-variant-numeric:tabular-nums}
+/* le plateau de mezzés ouvre sa section : la liste seule ne dit pas ce que c'est */
+.menu-fig{margin:0 0 1.6rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.menu-fig img{width:100%;aspect-ratio:15/8;object-fit:cover;object-position:center}
+.dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:0 3rem}
+.dish{display:flex;align-items:flex-start;gap:.95rem;padding:.8rem 0;
+  border-bottom:1px solid rgba(201,162,39,.13)}
+.dish__im{width:3.4rem;height:3.4rem;flex:none;object-fit:cover;border-radius:3px;
+  margin-top:.2rem;filter:saturate(1.04)}
+.dish__main{flex:1;min-width:0}
+.dish__top{display:flex;align-items:baseline;gap:.7rem}
+.dish__nm{font-weight:500;letter-spacing:.01em}
+.dish__ln{flex:1;border-bottom:1px dotted rgba(201,162,39,.3);transform:translateY(-4px);min-width:1rem}
+.dish__pr{font-family:var(--display);font-size:1.18rem;font-weight:600;color:var(--brass);white-space:nowrap}
+.dish__fr{font-size:.83rem;color:var(--muted);font-style:italic;margin-top:.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tags span{border:1px solid var(--line);border-radius:2px;padding:.42rem .85rem;font-size:.79rem;color:var(--muted)}
+.note{margin-top:1.8rem;font-size:.82rem;color:var(--muted);display:flex;gap:.6em;align-items:flex-start}
+.note svg{width:1.05em;height:1.05em;flex:none;margin-top:.35em;color:var(--ember)}
+
+/* ---------- histoire ---------- */
+.story{background:var(--ink-2)}
+.story__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.story__im{position:relative;overflow:hidden;border-radius:var(--r);box-shadow:var(--shadow)}
+.story__im img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.story h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-top:.22em}
+.story blockquote{margin:1.6rem 0 0;padding-left:1.3rem;border-left:2px solid var(--ember);
+  font-family:var(--display);font-size:clamp(1.2rem,2.1vw,1.5rem);font-style:italic;line-height:1.45}
+.story cite{display:block;margin-top:.9rem;font-style:normal;font-size:.78rem;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+@media(max-width:50rem){.story__grid{grid-template-columns:1fr}.story__im{order:-1}}
+
+/* ---------- avis ---------- */
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem;margin-bottom:2.2rem}
+.score__n{font-family:var(--display);font-size:clamp(3.4rem,8vw,5rem);line-height:.9;color:var(--brass)}
+.score__stars{color:var(--ember);letter-spacing:.18em;font-size:1rem}
+.score__c{font-size:.85rem;color:var(--muted);margin-top:.3rem}
+.avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1.1rem}
+.avis figure{margin:0;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;
+  display:flex;flex-direction:column;background:rgba(245,237,228,.02)}
+.avis .st{color:var(--ember);font-size:.8rem;letter-spacing:.15em;margin-bottom:.9em}
+.avis blockquote{margin:0;flex:1;font-family:var(--display);font-size:1.15rem;line-height:1.5;font-style:italic}
+.avis figcaption{margin-top:1.3em;padding-top:1em;border-top:1px solid var(--line);font-size:.76rem;
+  letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
+.avis figcaption b{color:var(--cream);font-weight:500}
+.avis__foot{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.8rem;justify-content:center}
+
+/* ---------- infos ---------- */
+.infos{background:var(--ink-2);border-top:1px solid var(--line)}
+.infos__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,5vw,3.6rem);align-items:start}
+.dl{margin:0}
+/* la colonne de gauche est plus courte que le plan : elle l'accompagne */
+@media(min-width:51.0625rem){.dl{position:sticky;top:6rem}}
+.dl>div{display:flex;gap:1.2rem;padding:1.05rem 0;border-bottom:1px solid rgba(201,162,39,.13)}
+.dl>div:last-child{border-bottom:0}
+.dl dt{flex:0 0 7rem;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ember);padding-top:.4em}
+.dl dd{margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+.dl dd a{color:var(--brass);text-decoration:none;border-bottom:1px solid rgba(201,162,39,.3)}
+.dl dd a:hover{border-bottom-color:var(--brass)}
+.mapbox{border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.mapbox img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:1px solid var(--line)}
+.mapbox figure{margin:0;border-bottom:1px solid var(--line)}
+.mapbox figure img{aspect-ratio:auto;border-bottom:0;background:var(--ink)}
+.mapbox figcaption{padding:.7rem 1rem .9rem;font-size:.6rem;letter-spacing:.17em;
+  text-transform:uppercase;color:rgba(245,237,228,.42)}
+.near{display:grid;gap:.85rem;padding:1.15rem 1rem .35rem}
+.near__r{display:flex;align-items:baseline;gap:.7rem;font-size:.86rem;color:var(--muted);margin:0}
+.near__m{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  min-width:1.45rem;height:1.45rem;padding-inline:.3rem;border-radius:.75rem;
+  border:1px solid var(--brass);color:var(--brass);font-size:.66rem;font-weight:600;
+  font-variant-numeric:tabular-nums;align-self:center}
+.near__n{color:var(--cream)}
+.near__d{margin-left:auto;font-size:.76rem;color:rgba(245,237,228,.5);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.mapbox__cta{display:grid;gap:.55rem;padding:1rem}
+.mapbox__cta .btn{width:100%}
+@media(max-width:51rem){.infos__grid{grid-template-columns:1fr}.infos__grid>*{min-width:0}}
+@media(max-width:30rem){.dl>div{flex-direction:column;gap:.25rem}.dl dt{flex-basis:auto;padding-top:0}}
+
+/* ---------- pied ---------- */
+footer{background:var(--ink);border-top:1px solid var(--line);
+  padding:clamp(2.6rem,6vw,4rem) 0 clamp(6rem,12vw,3rem)}
+.foot{display:flex;flex-wrap:wrap;gap:1.8rem;justify-content:space-between}
+.foot h3{font-family:var(--display);font-size:1.5rem;color:var(--brass)}
+.foot p{font-size:.85rem;color:var(--muted);margin-top:.6em;line-height:1.9}
+.foot a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot a:hover{border-bottom-color:var(--ember)}
+.credit{margin-top:2rem;padding-top:1.3rem;border-top:1px solid var(--line);font-size:.72rem;color:rgba(245,237,228,.4)}
+
+/* ---------- barre mobile ---------- */
+.mbar{position:fixed;inset:auto 0 0 0;z-index:110;display:none;gap:.55rem;
+  padding:.65rem .8rem calc(.65rem + env(safe-area-inset-bottom));
+  background:rgba(20,18,21,.95);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.mbar .btn{flex:1;padding:.85rem .4rem;font-size:.72rem;letter-spacing:.06em}
+@media(max-width:47.5rem){.mbar{display:flex}}
+@media(max-width:23rem){.mbar .btn{font-size:.66rem;padding:.8rem .25rem}}
+@media(max-width:26rem){
+  .beat .row{width:100%}
+  .beat .row .btn{font-size:.74rem;padding-inline:1rem;white-space:normal;text-align:center;line-height:1.35}
+}
+
+/* ---------- pause du mouvement (WCAG 2.2.2) ---------- */
+/* Les boucles décoratives tournent plus de cinq secondes à côté du texte :
+   il faut donc un moyen de les arrêter. Le bouton n'apparaît que s'il y a
+   vraiment quelque chose à arrêter. */
+.mtoggle{position:fixed;left:1rem;bottom:1rem;z-index:105;width:2.5rem;height:2.5rem;
+  display:none;align-items:center;justify-content:center;border-radius:50%;padding:0;
+  border:1px solid var(--line);background:rgba(20,18,21,.74);color:var(--muted);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;
+  transition:color .2s ease,border-color .2s ease,transform .2s ease}
+.mtoggle.is-on{display:flex}
+.mtoggle:hover{color:var(--cream);border-color:var(--brass);transform:scale(1.06)}
+.mtoggle svg{width:1.05rem;height:1.05rem}
+.mtoggle .ic-play{display:none}
+body.motion-off .mtoggle .ic-play{display:block}
+body.motion-off .mtoggle .ic-pause{display:none}
+@media(max-width:47.5rem){.mtoggle{bottom:calc(4.6rem + env(safe-area-inset-bottom))}}
+/* ---------- pastille tournante : commander, où qu'on soit dans la page ---------- */
+/* Sur téléphone la barre du bas fait déjà ce travail, la pastille y est masquée. */
+.spin{position:fixed;right:1.15rem;bottom:1.15rem;z-index:104;
+  width:5.4rem;height:5.4rem;display:none;align-items:center;justify-content:center;
+  border-radius:50%;background:var(--cta);color:#fff;text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,.42);
+  transition:background .2s ease,transform .25s cubic-bezier(.22,.7,.3,1)}
+.spin.is-on{display:flex}
+.spin:hover,.spin:focus-visible{background:var(--cta-hover);transform:scale(1.06)}
+.spin__t{position:absolute;inset:0;width:100%;height:100%;fill:#fff;
+  font-family:var(--body);font-size:9px;font-weight:500;letter-spacing:.14em;
+  animation:spinturn 16s linear infinite}
+.spin__i{width:1.55rem;height:1.55rem;position:relative}
+@keyframes spinturn{to{transform:rotate(360deg)}}
+body.motion-off .spin__t{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.spin__t{animation:none}}
+@media(max-width:47.5rem){.spin{display:none!important}}
+
+/* le mouvement décoratif s'arrête, les entrées au défilement restent intactes */
+body.motion-off .sig__bg img,body.motion-off .story__im img,
+body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paused}
+
+/* ---------- galerie : un rail qui glisse pendant qu'on descend ---------- */
+/* Le rail se fait pousser par le défilement vertical, mais reste un vrai rail :
+   dès qu'on le touche, la main passe au visiteur et on ne le pilote plus. */
+.gal{padding-block:clamp(3rem,7vw,5rem) clamp(2.5rem,6vw,4rem)}
+.rail{display:flex;gap:clamp(.7rem,1.5vw,1.1rem);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;padding-inline:var(--pad);padding-block:.25rem 1.4rem;
+  scrollbar-width:none;-ms-overflow-style:none}
+.rail::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;width:min(76vw,21rem);margin:0;scroll-snap-align:center;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--ink-2);
+  transition:border-color .35s cubic-bezier(.22,.7,.3,1),transform .35s cubic-bezier(.22,.7,.3,1)}
+.shot:hover,.shot:focus-within{border-color:var(--brass);transform:translateY(-3px)}
+.shot img{width:100%;aspect-ratio:11/10;object-fit:cover;display:block;background:var(--ink-2)}
+.shot figcaption{display:flex;align-items:baseline;gap:.6rem;padding:.9rem 1.05rem 1.05rem}
+.shot__nm{font-family:var(--display);font-size:1.2rem;font-weight:600;white-space:nowrap}
+.shot__ln{flex:1;height:1px;background:var(--line);transform:translateY(-.25em)}
+/* sans prix, le filet partait dans le vide : il ne relie plus rien, on le retire */
+.shot__ln:last-child{display:none}
+.shot__pr{font-family:var(--display);font-size:1.05rem;font-weight:600;color:var(--brass);white-space:nowrap}
+.rail__hint{margin-top:.2rem;font-size:.67rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--muted)}
+
+/* ---------- apparition ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.22,.7,.3,1),transform .85s cubic-bezier(.22,.7,.3,1)}
+.rv.is-in{opacity:1;transform:none}
+.rv-item{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.rv-item.is-in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* profondeur : même respiration lente que le héros et les panneaux */
+.story__im img,.band img{animation:driftzoom 32s ease-in-out infinite alternate}
+@keyframes driftzoom{from{transform:scale(1.06) translateY(-1.5%)}to{transform:scale(1.14) translateY(1.5%)}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
+  .rv,.rv-item,.sig__in,.beat>*{opacity:1;transform:none}
+  /* relative et non static : .sig doit rester le référent de .sig__bg (absolute) */
+  .sig{position:relative;height:auto;min-height:70svh}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#contenu" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
+
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="i-tel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.22-8.23 8.22z"/><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-chair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M6 11v8M18 11v8"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.6" height="14" rx="1"/><rect x="13.9" y="5" width="3.6" height="14" rx="1"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.2-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2z"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.9 6.26 6.85.72-5.1 4.6 1.42 6.72L12 16.9l-6.07 3.4 1.42-6.72-5.1-4.6 6.85-.72z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-papillon" viewBox="0 0 32 32" fill="currentColor">
+<path d="M15.1 11.2C13.5 7.1 10.2 4.3 6.8 4.3 4 4.3 2.2 6.3 2.2 9.1c0 4 3.8 6.8 7.5 7.6-3.7.8-7.5 3.6-7.5 7.6 0 2.8 1.8 4.8 4.6 4.8 3.4 0 6.7-2.8 8.3-6.9z"/>
+<path d="M16.9 11.2C18.5 7.1 21.8 4.3 25.2 4.3c2.8 0 4.6 2 4.6 4.8 0 4-3.8 6.8-7.5 7.6 3.7.8 7.5 3.6 7.5 7.6 0 2.8-1.8 4.8-4.6 4.8-3.4 0-6.7-2.8-8.3-6.9z"/>
+<ellipse cx="16" cy="16" rx="1.05" ry="5.8"/>
+<path d="M16 10.2c-.5-1.6-1.6-3-2.7-3.9M16 10.2c.5-1.6 1.6-3 2.7-3.9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+</symbol>
+</defs></svg>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#contenu">
+      <svg aria-hidden="true"><use href="#i-papillon"/></svg>
+      <span style="display:flex;flex-direction:column;line-height:1.1">
+        <b translate="no">Papillon</b>
+        <span data-fr="Cuisine familiale turque" data-en="Turkish home cooking">Cuisine familiale turque</span>
+      </span>
+    </a>
+    <nav class="topbar__nav" aria-label="Raccourcis">
+      <a href="#carte" data-fr="La carte" data-en="Menu">La carte</a>
+      <a href="#infos" data-fr="Infos" data-en="Info">Infos</a>
+    </nav>
+    <div class="topbar__act">
+      <div class="lang" role="group" aria-label="Langue / Language" translate="no">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20vous%20contacte%20depuis%20votre%20site." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+      </a>
+      <a class="btn btn--ember" href="tel:+33667053658">
+        <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>
+        <span data-fr="Commander" data-en="Order">Commander</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+
+<!-- ============ HÉROS ============ -->
+<section class="hero" aria-label="Kebab Papillon">
+  <div class="stage">
+    <div class="poster" aria-hidden="true"></div>
+    <video id="scrub" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
+    <video id="hloop" preload="none" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
+    </svg>
+
+    <h1 class="sr">Kebab Papillon, cuisine familiale turque, 8 rue Mouffetard, Paris 5<sup>e</sup></h1>
+
+    <div class="beats wrap">
+
+      <div class="beat" data-a="0" data-b="0.30">
+        <p class="kick" data-fr="8 rue Mouffetard · Paris 5ᵉ" data-en="8 rue Mouffetard · Paris 5th">8 rue Mouffetard · Paris 5<sup>e</sup></p>
+        <p class="h" data-fr="Le kebab qu’on <em>prépare devant vous.</em>" data-en="The kebab we <em>cook in front of you.</em>">Le kebab qu’on <em>prépare devant vous.</em></p>
+      </div>
+
+      <div class="beat" data-a="0.34" data-b="0.62">
+        <p class="h" data-fr="Cuisine familiale turque, à deux pas de la Sorbonne." data-en="Turkish home cooking, a short walk from the Sorbonne.">Cuisine familiale turque, à deux pas de la Sorbonne.</p>
+      </div>
+
+      <div class="beat" data-a="0.66" data-b="1">
+        <p class="h" data-fr="Ouvert jusqu’à 2h le vendredi et le samedi." data-en="Open until 2am on Friday and Saturday.">Ouvert jusqu’à 2h le vendredi et le samedi.</p>
+        <p class="lede" data-fr="Grillades, mezzés et baklava préparés sur place. À manger ici, à emporter ou en traiteur." data-en="Grills, mezze and baklava prepared on site. Eat in, take away or catering.">Grillades, mezzés et baklava préparés sur place. À manger ici, à emporter ou en traiteur.</p>
+        <div class="row">
+          <a class="btn btn--ember" href="tel:+33667053658">
+            <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>
+            <span data-fr="Commander au 06 67 05 36 58" data-en="Order · +33 6 67 05 36 58">Commander au 06 67 05 36 58</span>
+          </a>
+          <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande." target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+          </a>
+        </div>
+        <p class="meta">
+          <span class="status" id="status" hidden><span class="status__dot"></span><span class="status__t"></span></span>
+          <span><b>4,9</b> <span data-fr="sur 356 avis Google" data-en="from 356 Google reviews">sur 356 avis Google</span></span>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="chev" aria-hidden="true" data-fr="Faites défiler" data-en="Scroll">Faites défiler</div>
+  </div>
+</section>
+
+<div class="tile-band" aria-hidden="true"></div>
+
+<!-- ============ BANDEAU ============ -->
+<div class="strip">
+  <div class="wrap">
+    <ul>
+      <li><b>4,9/5</b> <span data-fr="sur 356 avis" data-en="from 356 reviews">sur 356 avis</span></li>
+      <li><b data-fr="Ouvert 7/7" data-en="Open 7/7">Ouvert 7/7</b></li>
+      <li><span data-fr="Sur place · à emporter" data-en="Dine in · takeaway">Sur place · à emporter</span></li>
+      <li><b data-fr="Traiteur" data-en="Catering">Traiteur</b> <span data-fr="et groupes" data-en="and groups">et groupes</span></li>
+      <li><span data-fr="Vendredi et samedi jusqu’à" data-en="Friday &amp; Saturday until">Vendredi et samedi jusqu’à</span> <b>2h</b></li>
+      <li><span data-fr="CB et sans contact" data-en="Cards and contactless">CB et sans contact</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============ INCONTOURNABLES ============ -->
+<section class="sigs" id="incontournables" aria-label="Nos incontournables">
+
+  <article class="sig sig--v">
+    <div class="sig__bg">
+      <video class="sig__v" poster="assets/doner-poster.jpg" muted playsinline loop preload="none"
+             aria-hidden="true" tabindex="-1" data-src="assets/doner-loop.mp4"></video>
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="01 · Le classique" data-en="01 · The classic">01 · Le classique</p>
+      <h2>Kebab</h2>
+      <p class="sig__d" data-fr="Döner façon Hatay, bœuf et dinde tranchés à la commande. Pain maison, crudités coupées du jour et sauces préparées sur place." data-en="Hatay-style döner, beef and turkey carved to order. House bread, vegetables cut fresh each day and sauces made on site.">Döner façon Hatay, bœuf et dinde tranchés à la commande. Pain maison, crudités coupées du jour et sauces préparées sur place.</p>
+      <p class="sig__p">9,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20kebab%20(9%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig">
+    <div class="sig__bg">
+      <img class="sig__im--adana" src="img/adana-assiette.webp" width="1046" height="558" alt="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites et salade." data-alt-fr="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites et salade." data-alt-en="Adana platter: two charcoal-grilled skewers, bulgur, fries and salad." loading="lazy" decoding="async" srcset="img/adana-assiette-sm.webp 900w, img/adana-assiette.webp 1046w" sizes="100vw">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="02 · Le pilier" data-en="02 · The staple">02 · Le pilier</p>
+      <h2>Adana</h2>
+      <p class="sig__d" data-fr="Viande hachée épicée, façonnée à la main et grillée au charbon. En sandwich ou en assiette, avec boulgour et salade." data-en="Spiced minced meat, shaped by hand and grilled over charcoal. As a sandwich or a plate, with bulgur and salad.">Viande hachée épicée, façonnée à la main et grillée au charbon. En sandwich ou en assiette, avec boulgour et salade.</p>
+      <p class="sig__p">9,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20adana%20(9%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig sig--pose">
+    <div class="sig__bg">
+      <img src="img/p-lahmacun.webp" width="1100" height="1427" alt="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-fr="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-en="Lahmacun out of the oven: thin flatbread topped with minced meat, tomato and parsley." loading="lazy" decoding="async">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="03 · La galette" data-en="03 · The flatbread">03 · La galette</p>
+      <h2>Lahmacun</h2>
+      <p class="sig__d" data-fr="Pâte fine étalée à la main, viande hachée, tomate et persil, cuite à la commande. En version gourmande : roulée avec crudités, döner, frites et boisson." data-en="Thin hand-rolled dough, minced meat, tomato and parsley, baked to order. The gourmand version: rolled with vegetables, döner, fries and a drink.">Pâte fine étalée à la main, viande hachée, tomate et persil, cuite à la commande. En version gourmande : roulée avec crudités, döner, frites et boisson.</p>
+      <p class="sig__p" data-fr="Gourmand 8,00 €" data-en="Gourmand 8,00 €">Gourmand 8,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20lahmacun%20gourmand%20(8%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig sig--pose">
+    <div class="sig__bg">
+      <img src="img/p-kumpir.webp" width="1100" height="1013" alt="Kumpir : pomme de terre au four garnie de maïs, betterave, chou rouge et sauces." data-alt-fr="Kumpir : pomme de terre au four garnie de maïs, betterave, chou rouge et sauces." data-alt-en="Kumpir: oven-baked potato topped with corn, beetroot, red cabbage and sauces." loading="lazy" decoding="async">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="04 · La spécialité" data-en="04 · The specialty">04 · La spécialité</p>
+      <h2>Kumpir</h2>
+      <p class="sig__d" data-fr="Pomme de terre au four, ouverte et garnie devant vous : mozzarella, maïs, olive, betterave, chou rouge, kısır. Boisson comprise." data-en="Oven-baked potato, split and filled in front of you: mozzarella, corn, olive, beetroot, red cabbage, kısır. Drink included.">Pomme de terre au four, ouverte et garnie devant vous : mozzarella, maïs, olive, betterave, chou rouge, kısır. Boisson comprise.</p>
+      <p class="sig__p">7,50 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20kumpir%20(7%2C50%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig sig--pose">
+    <div class="sig__bg">
+      <img src="img/p-cigkofte.webp" width="1100" height="1198" alt="Çiğ köfte : boulettes de boulgour épicé sur salade, avec citron et tomate." data-alt-fr="Çiğ köfte : boulettes de boulgour épicé sur salade, avec citron et tomate." data-alt-en="Çiğ köfte: spiced bulgur meatballs on salad, with lemon and tomato." loading="lazy" decoding="async">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="05 · L’entrée" data-en="05 · The starter">05 · L’entrée</p>
+      <h2 data-fr="Çiğ köfte" data-en="Çiğ köfte">Çiğ köfte</h2>
+      <p class="sig__d" data-fr="Boulgour fin pétri longuement aux épices, sans viande crue. Servi frais sur salade, avec du citron. Six pièces." data-en="Fine bulgur kneaded at length with spices, no raw meat. Served cool on salad, with lemon. Six pieces.">Boulgour fin pétri longuement aux épices, sans viande crue. Servi frais sur salade, avec du citron. Six pièces.</p>
+      <p class="sig__p">4,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20des%20%C3%A7i%C4%9F%20k%C3%B6fte%20(4%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig sig--pose">
+    <div class="sig__bg">
+      <img src="img/p-mezze.webp" width="1100" height="1257" alt="Plateau de mezzés sur planche : çiğ köfte, cigares au fromage, caviar d’aubergine, houmous, tzatziki et salade." data-alt-fr="Plateau de mezzés sur planche : çiğ köfte, cigares au fromage, caviar d’aubergine, houmous, tzatziki et salade." data-alt-en="Mezze board: çiğ köfte, cheese cigars, aubergine caviar, houmous, tzatziki and salad." loading="lazy" decoding="async">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="06 · Le partage" data-en="06 · To share">06 · Le partage</p>
+      <h2 data-fr="Mezzés" data-en="Mezze">Mezzés</h2>
+      <p class="sig__d" data-fr="Houmous, caviar d’aubergine, tzatziki, kısır et cigares au fromage. Froids et chauds, sur un plateau, avec du pain chaud." data-en="Houmous, aubergine caviar, tzatziki, kısır and cheese cigars. Cold and hot, on a platter, with warm bread.">Houmous, caviar d’aubergine, tzatziki, kısır et cigares au fromage. Froids et chauds, sur un plateau, avec du pain chaud.</p>
+      <p class="sig__p" data-fr="À partager" data-en="To share">À partager</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20plateau%20de%20mezz%C3%A9s." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plateau" data-en="Order this platter">Commander ce plateau</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig">
+    <div class="sig__bg">
+      <img src="img/kunefe.webp" width="1360" height="766" alt="Künefe : cheveux d’ange dorés au fromage fondant, servis brûlants." data-alt-fr="Künefe : cheveux d’ange dorés au fromage fondant, servis brûlants." data-alt-en="Künefe: golden kadayıf pastry with melting cheese, served scalding hot." loading="lazy" decoding="async" srcset="img/kunefe-sm.webp 900w, img/kunefe.webp 1360w" sizes="100vw">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="07 · Le dessert chaud" data-en="07 · The hot dessert">07 · Le dessert chaud</p>
+      <h2>Künefe</h2>
+      <p class="sig__d" data-fr="Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup." data-en="Kadayıf pastry and melting cheese, baked to order and served scalding hot. It takes a few minutes, and it is worth it.">Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup.</p>
+      <p class="sig__p">7,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20k%C3%BCnefe%20(7%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce dessert" data-en="Order this dessert">Commander ce dessert</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="sig">
+    <div class="sig__bg">
+      <img src="img/baklava2.webp" width="1800" height="960" alt="Plateau de baklava maison recouvert de pistache concassée." data-alt-fr="Plateau de baklava maison recouvert de pistache concassée." data-alt-en="Tray of house baklava covered with crushed pistachio." loading="lazy" decoding="async" srcset="img/baklava2-sm.webp 900w, img/baklava2.webp 1800w" sizes="100vw">
+    </div>
+    <div class="sig__in wrap">
+      <p class="sig__k" data-fr="08 · La fin" data-en="08 · The finish">08 · La fin</p>
+      <h2>Baklava</h2>
+      <p class="sig__d" data-fr="Feuilletage doré, sirop léger et pistache concassée. Préparé en plateau, découpé devant vous." data-en="Golden layers, light syrup and crushed pistachio. Made by the tray, cut in front of you.">Feuilletage doré, sirop léger et pistache concassée. Préparé en plateau, découpé devant vous.</p>
+      <p class="sig__p">4,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20des%20baklava%20(4%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
+      </a>
+    </div>
+  </article>
+
+</section>
+
+<!-- ============ COMMANDER EN DIRECT ============ -->
+<section class="direct" id="commander">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-fr="Commander" data-en="Order">Commander</p>
+      <h2 data-fr="En direct, sans intermédiaire" data-en="Direct, no middleman">En direct, sans intermédiaire</h2>
+      <p class="orn" aria-hidden="true"><svg><use href="#i-papillon"/></svg></p>
+      <p data-fr="Un appel ou un message WhatsApp, et votre commande est prête quand vous arrivez. Même prix qu’au comptoir." data-en="One call or WhatsApp message and your order is ready when you arrive. Same price as at the counter.">Un appel ou un message WhatsApp, et votre commande est prête quand vous arrivez. Même prix qu’au comptoir.</p>
+    </div>
+    <div class="direct__grid rv--stagger">
+      <article class="card">
+        <span class="card__ic"><svg aria-hidden="true"><use href="#i-bag"/></svg></span>
+        <h3 data-fr="À emporter" data-en="Takeaway">À emporter</h3>
+        <p data-fr="Dites-nous ce que vous voulez et l’heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus." data-en="Tell us what you want and when. We prepare it, you pick it up. No queue, no extra fee.">Dites-nous ce que vous voulez et l’heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus.</p>
+        <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20%C3%A0%20emporter." target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+        </a>
+      </article>
+      <article class="card">
+        <span class="card__ic"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+        <h3 data-fr="Traiteur &amp; groupes" data-en="Catering &amp; groups">Traiteur &amp; groupes</h3>
+        <p data-fr="Plateaux de mezzés, grillades et baklava pour vos soirées, réunions et fêtes de famille. Devis le jour même." data-en="Mezze platters, grills and baklava for parties, meetings and family events. Same-day quote.">Plateaux de mezzés, grillades et baklava pour vos soirées, réunions et fêtes de famille. Devis le jour même.</p>
+        <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20souhaite%20un%20devis%20traiteur%20pour%20un%20groupe." target="_blank" rel="noopener">
+          <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
+          <span data-fr="Demander un devis" data-en="Get a quote">Demander un devis</span>
+        </a>
+      </article>
+      <article class="card">
+        <span class="card__ic"><svg aria-hidden="true"><use href="#i-chair"/></svg></span>
+        <h3 data-fr="Sur place" data-en="Dine in">Sur place</h3>
+        <p data-fr="Une petite salle chaleureuse rue Mouffetard, ouverte tard. Idéale après les cours ou avant de sortir." data-en="A warm little room on rue Mouffetard, open late. Perfect after class or before a night out.">Une petite salle chaleureuse rue Mouffetard, ouverte tard. Idéale après les cours ou avant de sortir.</p>
+        <a class="btn btn--line" href="#infos">
+          <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span data-fr="Nous trouver" data-en="Find us">Nous trouver</span>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AMBIANCE ============ -->
+<section class="band" aria-label="La salle">
+  <img src="img/salle-r.webp" width="1800" height="960" alt="Le comptoir de la salle : miroirs dorés, guirlandes fleuries et ampoules à filament." data-alt-fr="Le comptoir de la salle : miroirs dorés, guirlandes fleuries et ampoules à filament." data-alt-en="The counter in the dining room: gold mirrors, flower garlands and filament bulbs." loading="lazy" decoding="async" srcset="img/salle-r-sm.webp 900w, img/salle-r.webp 1800w" sizes="100vw">
+  <div class="band__in wrap">
+    <p data-fr="Une petite salle rue Mouffetard, ouverte jusqu’à 2h le week-end." data-en="A small room on rue Mouffetard, open until 2am at the weekend.">Une petite salle rue Mouffetard, ouverte jusqu’à 2h le week-end.</p>
+  </div>
+</section>
+
+<!-- ============ LA CARTE ============ -->
+<section id="carte">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-fr="La carte" data-en="The menu">La carte</p>
+      <h2 data-fr="Ce qu’on sert" data-en="What we serve">Ce qu’on sert</h2>
+      <p class="orn" aria-hidden="true"><svg><use href="#i-papillon"/></svg></p>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3 data-fr="Sandwichs" data-en="Sandwiches">Sandwichs</h3><span></span></div>
+      <div class="dishes rv--stagger">
+        <div class="dish">
+          <img class="dish__im" src="img/t-kebab.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Kebab</span><span class="dish__ln"></span><span class="dish__pr">9,00 €</span></div>
+            <p class="dish__fr" data-fr="viande de bœuf et dinde, pain maison" data-en="beef and turkey, house bread">viande de bœuf et dinde, pain maison</p>
+          </div>
+        </div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-adana.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Adana</span><span class="dish__ln"></span><span class="dish__pr">9,00 €</span></div>
+            <p class="dish__fr" data-fr="brochette épicée, grillée au charbon" data-en="spiced skewer, charcoal grilled">brochette épicée, grillée au charbon</p>
+          </div>
+        </div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-poulet.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Poulet</span><span class="dish__ln"></span><span class="dish__pr">9,00 €</span></div>
+          <p class="dish__fr" data-fr="émincé de poulet mariné" data-en="marinated chicken">émincé de poulet mariné</p>
+          </div>
+        </div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-kofta.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Kofta</span><span class="dish__ln"></span><span class="dish__pr">9,00 €</span></div>
+            <p class="dish__fr" data-fr="boulettes de viande hachée" data-en="minced meat köfte">boulettes de viande hachée</p>
+          </div>
+        </div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Agneau</span><span class="dish__ln"></span><span class="dish__pr">10,50 €</span></div>
+          <p class="dish__fr" data-fr="grillé à la commande" data-en="grilled to order">grillé à la commande</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Galette</span><span class="dish__ln"></span><span class="dish__pr">8,50 €</span></div>
+          <p class="dish__fr" data-fr="pain plat roulé, crudités" data-en="rolled flatbread, fresh veg">pain plat roulé, crudités</p>
+        </div></div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-berlinois.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Berlinois</span><span class="dish__ln"></span><span class="dish__pr">10,00 €</span></div>
+          <p class="dish__fr" data-fr="pain berlinois, sauces maison" data-en="Berlin-style bread, house sauces">pain berlinois, sauces maison</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Panini kebab / steak</span><span class="dish__ln"></span><span class="dish__pr">8,00 €</span></div>
+          <p class="dish__fr" data-fr="pressé, fromage fondu" data-en="pressed, melted cheese">pressé, fromage fondu</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3 data-fr="Menu étudiant" data-en="Student menu">Menu étudiant</h3><span></span></div>
+      <div class="dishes rv--stagger">
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Panini kebab</span><span class="dish__ln"></span><span class="dish__pr">7,00 €</span></div>
+          <p class="dish__fr" data-fr="frites et boisson comprises" data-en="fries and drink included">frites et boisson comprises</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Panini 3 fromages</span><span class="dish__ln"></span><span class="dish__pr">6,00 €</span></div>
+          <p class="dish__fr" data-fr="frites et boisson comprises" data-en="fries and drink included">frites et boisson comprises</p>
+        </div></div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-lahmacun.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Lahmacun</span><span class="dish__ln"></span><span class="dish__pr">6,00 €</span></div>
+            <p class="dish__fr" data-fr="pizza turque fine, citron et persil" data-en="thin Turkish pizza, lemon and parsley">pizza turque fine, citron et persil</p>
+          </div>
+        </div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Lahmacun gourmand</span><span class="dish__ln"></span><span class="dish__pr">8,00 €</span></div>
+          <p class="dish__fr" data-fr="+ crudités, döner, frites et boisson" data-en="+ fresh veg, döner, fries and drink">+ crudités, döner, frites et boisson</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3 data-fr="Spécialités Papillon" data-en="Papillon specials">Spécialités Papillon</h3><span></span></div>
+      <div class="dishes rv--stagger">
+        <div class="dish">
+          <img class="dish__im" src="img/t-kumpir.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Kumpir</span><span class="dish__ln"></span><span class="dish__pr">7,50 €</span></div>
+            <p class="dish__fr" data-fr="pomme de terre au four, boisson comprise : mozzarella, beurre, saucisse, salade russe, maïs, olive, champignon, cornichon, betterave, chou rouge, kısır, coleslaw" data-en="oven-baked potato, drink included: mozzarella, butter, sausage, Russian salad, corn, olive, mushroom, gherkin, beetroot, red cabbage, kısır, coleslaw">pomme de terre au four, boisson comprise : mozzarella, beurre, saucisse, salade russe, maïs, olive, champignon, cornichon, betterave, chou rouge, kısır, coleslaw</p>
+          </div>
+        </div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-cigkofte.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm" data-fr="Boulettes de viande crues (6 pièces)" data-en="Çiğ köfte (6 pieces)">Boulettes de viande crues (6 pièces)</span><span class="dish__ln"></span><span class="dish__pr">4,00 €</span></div>
+            <p class="dish__fr" data-fr="çiğ köfte, boulgour épicé, salade, citron" data-en="spiced raw bulgur, hand-rolled, salad and lemon">çiğ köfte, boulgour épicé, salade, citron</p>
+          </div>
+        </div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm" data-fr="Kebab maison" data-en="House kebab">Kebab maison</span><span class="dish__ln"></span><span class="dish__pr">8,50 €</span></div>
+          <p class="dish__fr" data-fr="tomate, cornichon, salade, frites, sauce spéciale, boisson comprise" data-en="tomato, gherkin, salad, fries, special sauce, drink included">tomate, cornichon, salade, frites, sauce spéciale, boisson comprise</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm" data-fr="Boulettes de viande, sauce et fromage" data-en="Meatballs, sauce and cheese">Boulettes de viande, sauce et fromage</span><span class="dish__ln"></span><span class="dish__pr">7,50 €</span></div>
+          <p class="dish__fr" data-fr="sauce tomate, cornichon, persil, feta, boisson comprise" data-en="tomato sauce, gherkin, parsley, feta, drink included">sauce tomate, cornichon, persil, feta, boisson comprise</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm" data-fr="Cigares au fromage (3 pièces)" data-en="Cheese cigars (3 pieces)">Cigares au fromage (3 pièces)</span><span class="dish__ln"></span><span class="dish__pr">3,50 €</span></div>
+          <p class="dish__fr" data-fr="feuille de brick, fromage, frits à la commande" data-en="brick pastry, cheese, fried to order">feuille de brick, fromage, frits à la commande</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm" data-fr="Gözleme" data-en="Gözleme">Gözleme</span><span class="dish__ln"></span><span class="dish__pr">3,50 €</span></div>
+          <p class="dish__fr" data-fr="crêpe turque pliée, farcie aux légumes" data-en="folded Turkish flatbread, stuffed with vegetables">crêpe turque pliée, farcie aux légumes</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm" data-fr="İçli köfte (1 pièce)" data-en="İçli köfte (1 piece)">İçli köfte (1 pièce)</span><span class="dish__ln"></span><span class="dish__pr">2,50 €</span></div>
+          <p class="dish__fr" data-fr="croquette de boulgour farcie à la viande hachée" data-en="bulgur croquette stuffed with minced meat">croquette de boulgour farcie à la viande hachée</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3>Mezzés</h3><span></span></div>
+      <figure class="menu-fig">
+        <img src="img/fig-mezze.webp" width="1400" height="747" alt="Plateau de mezzés : cigares au fromage, çiğ köfte, caviar d’aubergine, houmous et salade." data-alt-fr="Plateau de mezzés : cigares au fromage, çiğ köfte, caviar d’aubergine, houmous et salade." data-alt-en="Mezze board: cheese cigars, çiğ köfte, aubergine caviar, houmous and salad." loading="lazy" decoding="async" srcset="img/fig-mezze-sm.webp 900w, img/fig-mezze.webp 1400w" sizes="(max-width: 62rem) 100vw, 1152px">
+      </figure>
+      <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.2rem" data-fr="Froids et chauds, à partager ou en plateau. Servis avec du pain chaud." data-en="Cold and hot, to share or as a platter. Served with warm bread.">Froids et chauds, à partager ou en plateau. Servis avec du pain chaud.</p>
+      <div class="tags rv--stagger">
+        <span>Hommos</span><span>Moutabbal</span><span>Taboulé</span><span data-fr="Feuilles de vigne" data-en="Vine leaves">Feuilles de vigne</span>
+        <span>Fattoush</span><span>Labné</span><span>Chanklish</span><span>Loubia</span>
+        <span>Moussakaa</span><span data-fr="Piments farcis" data-en="Stuffed peppers">Piments farcis</span>
+        <span>Sojok</span><span>Makanek</span><span>Kebbé</span><span>Kafta</span><span>Halloumi</span>
+        <span data-fr="Foie de volaille" data-en="Chicken liver">Foie de volaille</span><span>Batata harra</span>
+      </div>
+      <p class="note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span data-fr="Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €" data-en="Apéro deal: mezze platter + beer or 1/4 carafe + fries · €13.00">Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €</span>
+      </p>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3>Desserts</h3><span></span></div>
+      <div class="dishes rv--stagger">
+        <div class="dish">
+          <img class="dish__im" src="img/t-baklava.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Baklava</span><span class="dish__ln"></span><span class="dish__pr">4,00 €</span></div>
+            <p class="dish__fr" data-fr="pistache, préparé maison" data-en="pistachio, made in house">pistache, préparé maison</p>
+          </div>
+        </div>
+        <div class="dish">
+          <img class="dish__im" src="img/t-kunefe.webp" width="300" height="300" alt="" loading="lazy" decoding="async">
+          <div class="dish__main">
+            <div class="dish__top"><span class="dish__nm">Künefe</span><span class="dish__ln"></span><span class="dish__pr">7,00 €</span></div>
+            <p class="dish__fr" data-fr="cheveux d’ange, fromage fondant, servi chaud" data-en="kadayıf pastry, melting cheese, served hot">cheveux d’ange, fromage fondant, servi chaud</p>
+          </div>
+        </div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Tiramisu</span><span class="dish__ln"></span><span class="dish__pr">5,00 €</span></div>
+          <p class="dish__fr" data-fr="fait maison" data-en="homemade">fait maison</p>
+        </div></div>
+        <div class="dish"><div class="dish__main">
+          <div class="dish__top"><span class="dish__nm">Panna cotta</span><span class="dish__ln"></span><span class="dish__pr">4,00 €</span></div>
+          <p class="dish__fr" data-fr="coulis de fruits rouges" data-en="red berry coulis">coulis de fruits rouges</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="menu-group rv">
+      <div class="menu-group__head"><h3 data-fr="Boissons" data-en="Drinks">Boissons</h3><span></span></div>
+      <div class="tags rv--stagger">
+        <span data-fr="Canette 33 cl · 2,00 €" data-en="Can 33cl · €2.00">Canette 33 cl · 2,00 €</span>
+        <span data-fr="Bières (Efes, Heineken) · 3,80 €" data-en="Beers (Efes, Heineken) · €3.80">Bières (Efes, Heineken) · 3,80 €</span>
+        <span data-fr="Verre de vin 12 cl · 2,70 €" data-en="Glass of wine 12cl · €2.70">Verre de vin 12 cl · 2,70 €</span>
+        <span data-fr="1/4 de pichet · 3,90 €" data-en="1/4 carafe · €3.90">1/4 de pichet · 3,90 €</span>
+        <span data-fr="Vins turcs Lâl / Yakut · 6,30 €" data-en="Turkish wines Lâl / Yakut · €6.30">Vins turcs Lâl / Yakut · 6,30 €</span>
+      </div>
+      <p class="note">
+        <svg aria-hidden="true"><use href="#i-info"/></svg>
+        <span data-fr="Les prix peuvent évoluer. Appelez-nous pour confirmer avant de commander en grande quantité." data-en="Prices may change. Call us to confirm before placing a large order.">Les prix peuvent évoluer. Appelez-nous pour confirmer avant de commander en grande quantité.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="gal" id="galerie" aria-labelledby="galerie-h">
+  <div class="wrap"><div class="head rv">
+    <p class="eyebrow" data-fr="Dans l’assiette" data-en="On the plate">Dans l’assiette</p>
+    <h2 id="galerie-h" data-fr="Ce qui sort de la cuisine" data-en="What comes out of the kitchen">Ce qui sort de la cuisine</h2>
+    <p class="orn" aria-hidden="true"><svg><use href="#i-papillon"/></svg></p>
+    <p data-fr="Les sandwichs et les assiettes de la carte, un par un." data-en="The sandwiches and platters from the menu, one by one.">Les sandwichs et les assiettes de la carte, un par un.</p>
+    <p class="rail__hint" data-fr="Faites glisser" data-en="Swipe">Faites glisser</p>
+  </div></div>
+
+  <div class="rail" id="rail" tabindex="0" role="region" aria-label="Galerie des plats">
+    <figure class="shot">
+      <img src="img/p-kebab.webp" width="900" height="818" alt="Sandwich kebab et frites servis sur planche." data-alt-fr="Sandwich kebab et frites servis sur planche." data-alt-en="Kebab sandwich and fries served on a board." fetchpriority="low" decoding="async">
+      <figcaption><span class="shot__nm">Kebab</span><span class="shot__ln"></span><span class="shot__pr">9,00 €</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-adana.webp" width="900" height="818" alt="Sandwich adana : brochette épicée, piment grillé et frites." data-alt-fr="Sandwich adana : brochette épicée, piment grillé et frites." data-alt-en="Adana sandwich: spiced skewer, grilled pepper and fries." fetchpriority="low" decoding="async">
+      <figcaption><span class="shot__nm">Adana</span><span class="shot__ln"></span><span class="shot__pr">9,00 €</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-kofta.webp" width="900" height="818" alt="Sandwich kofta et frites servis sur planche." data-alt-fr="Sandwich kofta et frites servis sur planche." data-alt-en="Kofta sandwich and fries served on a board." fetchpriority="low" decoding="async">
+      <figcaption><span class="shot__nm">Kofta</span><span class="shot__ln"></span><span class="shot__pr">9,00 €</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-poulet.webp" width="900" height="818" alt="Sandwich poulet mariné, tomate et frites." data-alt-fr="Sandwich poulet mariné, tomate et frites." data-alt-en="Marinated chicken sandwich, tomato and fries." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm">Poulet</span><span class="shot__ln"></span><span class="shot__pr">9,00 €</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-chicken.webp" width="900" height="818" alt="Sandwich poulet grillé en morceaux, tomate et frites." data-alt-fr="Sandwich poulet grillé en morceaux, tomate et frites." data-alt-en="Grilled chicken pieces in pita, tomato and fries." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm" data-fr="Poulet grillé" data-en="Grilled chicken">Poulet grillé</span><span class="shot__ln"></span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-berlinois.webp" width="900" height="818" alt="Berlinois : pain rond, feta, chou rouge et piment grillé." data-alt-fr="Berlinois : pain rond, feta, chou rouge et piment grillé." data-alt-en="Berlinois: round bread, feta, red cabbage and grilled pepper." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm">Berlinois</span><span class="shot__ln"></span><span class="shot__pr">10,00 €</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-assiette-kebab.webp" width="900" height="818" alt="Assiette kebab : viande tranchée, frites, boulgour et salade." data-alt-fr="Assiette kebab : viande tranchée, frites, boulgour et salade." data-alt-en="Kebab platter: carved meat, fries, bulgur and salad." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm" data-fr="Assiette kebab" data-en="Kebab platter">Assiette kebab</span><span class="shot__ln"></span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-assiette-poulet.webp" width="900" height="818" alt="Assiette poulet : morceaux grillés, frites, boulgour et salade." data-alt-fr="Assiette poulet : morceaux grillés, frites, boulgour et salade." data-alt-en="Chicken platter: grilled pieces, fries, bulgur and salad." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm" data-fr="Assiette poulet" data-en="Chicken platter">Assiette poulet</span><span class="shot__ln"></span></figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/p-assiette-mixte.webp" width="900" height="818" alt="Assiette grillade mixte : brochette, morceaux grillés, boulgour et salade." data-alt-fr="Assiette grillade mixte : brochette, morceaux grillés, boulgour et salade." data-alt-en="Mixed grill platter: skewer, grilled pieces, bulgur and salad." loading="lazy" decoding="async">
+      <figcaption><span class="shot__nm" data-fr="Grillade mixte" data-en="Mixed grill">Grillade mixte</span><span class="shot__ln"></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ HISTOIRE ============ -->
+<section class="story">
+  <div class="wrap story__grid rv">
+    <div>
+      <p class="eyebrow" data-fr="La maison" data-en="The place">La maison</p>
+      <h2 data-fr="Tout est préparé devant vous" data-en="Everything is cooked in front of you">Tout est préparé devant vous</h2>
+      <p class="orn" aria-hidden="true"><svg><use href="#i-papillon"/></svg></p>
+      <p style="color:var(--muted);margin-top:1.2em" data-fr="Pas de cuisine cachée au fond : la broche tourne à vue, les légumes sont coupés du jour et chaque sandwich est monté sous vos yeux. C’est ce que nos clients racontent le plus souvent." data-en="No hidden kitchen at the back: the spit turns in plain sight, the vegetables are cut fresh each day and every sandwich is built in front of you. It’s what our guests mention most.">Pas de cuisine cachée au fond : la broche tourne à vue, les légumes sont coupés du jour et chaque sandwich est monté sous vos yeux. C’est ce que nos clients racontent le plus souvent.</p>
+      <p style="color:var(--muted);margin-top:.9em" data-fr="Les desserts aussi sont faits maison : baklava, künefe, tiramisu et cheesecake." data-en="The desserts are made in-house too: baklava, künefe, tiramisu and cheesecake.">Les desserts aussi sont faits maison : baklava, künefe, tiramisu et cheesecake.</p>
+      <blockquote>«&nbsp;You can see her literally cook everything in front of you.&nbsp;»
+        <cite>David Ruiz · Google, 07/2026</cite>
+      </blockquote>
+    </div>
+    <div class="story__im">
+      <img src="img/salle2-r.webp" width="1400" height="1875" alt="La salle et la cuisine ouverte : la broche à döner tourne derrière le comptoir, sous le panneau de céramique." data-alt-fr="La salle et la cuisine ouverte : la broche à döner tourne derrière le comptoir, sous le panneau de céramique." data-alt-en="The dining room and open kitchen: the döner spit turns behind the counter, under the ceramic panel." loading="lazy" decoding="async" srcset="img/salle2-r-sm.webp 900w, img/salle2-r.webp 1400w" sizes="100vw">
+    </div>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section id="avis">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-fr="Les avis" data-en="Reviews">Les avis</p>
+      <h2 data-fr="Ce qu’on en dit" data-en="What people say">Ce qu’on en dit</h2>
+    </div>
+    <div class="score rv">
+      <span class="score__n">4,9</span>
+      <span>
+        <span class="score__stars" aria-hidden="true">★★★★★</span>
+        <span class="score__c" style="display:block" data-fr="356 avis Google · Quartier Latin" data-en="356 Google reviews · Latin Quarter">356 avis Google · Quartier Latin</span>
+      </span>
+    </div>
+    <div class="avis rv--stagger">
+      <figure>
+        <span class="st" role="img" aria-label="5/5">★★★★★</span>
+        <blockquote>«&nbsp;Meilleur köfte de Paris, hyper délicieux.&nbsp;»</blockquote>
+        <figcaption><b>Eylül Irmak Koçak</b> · Google, 07/2026</figcaption>
+      </figure>
+      <figure>
+        <span class="st" role="img" aria-label="5/5">★★★★★</span>
+        <blockquote>«&nbsp;Magnifique kebab avec un accueil très agréable et une viande délicieuse. Je recommande vivement.&nbsp;»</blockquote>
+        <figcaption><b>Artus de Charentenay</b> · Google, 07/2026</figcaption>
+      </figure>
+      <figure>
+        <span class="st" role="img" aria-label="5/5">★★★★★</span>
+        <blockquote>«&nbsp;Amazing price &amp; amazing quality food made to order fresh, surprisingly in Paris!&nbsp;»</blockquote>
+        <figcaption><b>David Ruiz</b> · Google, 07/2026</figcaption>
+      </figure>
+    </div>
+    <div class="avis__foot rv">
+      <a class="btn btn--line" href="https://search.google.com/local/reviews?placeid=ChIJz-nteABx5kcR0SuolnaErkI" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>
+        <span data-fr="Lire les 356 avis" data-en="Read all 356 reviews">Lire les 356 avis</span>
+      </a>
+      <a class="btn btn--line" href="https://search.google.com/local/writereview?placeid=ChIJz-nteABx5kcR0SuolnaErkI" target="_blank" rel="noopener">
+        <svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>
+        <span data-fr="Laisser un avis" data-en="Leave a review">Laisser un avis</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INFOS ============ -->
+<section class="infos" id="infos">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow" data-fr="Nous trouver" data-en="Find us">Nous trouver</p>
+      <h2 data-fr="Infos pratiques" data-en="Practical info">Infos pratiques</h2>
+    </div>
+    <div class="infos__grid">
+      <dl class="dl rv">
+        <div><dt data-fr="Adresse" data-en="Address">Adresse</dt><dd>8 rue Mouffetard<br>75005 Paris</dd></div>
+        <div><dt data-fr="Téléphone" data-en="Phone">Téléphone</dt><dd><a href="tel:+33667053658" data-fr="06 67 05 36 58" data-en="+33 6 67 05 36 58">06 67 05 36 58</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/33667053658" target="_blank" rel="noopener" data-fr="Nous écrire" data-en="Message us">Nous écrire</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/papillon75005/" target="_blank" rel="noopener" translate="no">@papillon75005</a></dd></div>
+        <div><dt data-fr="Horaires" data-en="Hours">Horaires</dt><dd>
+          <span data-fr="Mardi – jeudi : 11h – minuit" data-en="Tuesday – Thursday: 11am – midnight">Mardi – jeudi : 11h – minuit</span><br>
+          <span data-fr="Vendredi : 11h – 2h" data-en="Friday: 11am – 2am">Vendredi : 11h – 2h</span><br>
+          <span data-fr="Samedi : 11h30 – 2h" data-en="Saturday: 11:30am – 2am">Samedi : 11h30 – 2h</span><br>
+          <span data-fr="Dimanche – lundi : 11h30 – minuit" data-en="Sunday – Monday: 11:30am – midnight">Dimanche – lundi : 11h30 – minuit</span>
+        </dd></div>
+        <div><dt data-fr="Paiement" data-en="Payment">Paiement</dt><dd data-fr="CB, sans contact, espèces" data-en="Cards, contactless, cash">CB, sans contact, espèces</dd></div>
+      </dl>
+      <div class="mapbox rv">
+        <img src="img/facade.webp" width="1600" height="900" alt="Devanture de Papillon au 8 rue Mouffetard : enseigne rose, porte ouverte et salle visible depuis la rue." data-alt-fr="Devanture de Papillon au 8 rue Mouffetard : enseigne rose, porte ouverte et salle visible depuis la rue." data-alt-en="Papillon’s front at 8 rue Mouffetard: pink sign, open door and dining room visible from the street." loading="lazy" decoding="async" srcset="img/facade-sm.webp 900w, img/facade.webp 1600w" sizes="100vw">
+        <figure>
+          <picture>
+            <source media="(max-width:51rem)" srcset="assets/plan-mobile.svg" width="900" height="900">
+            <img src="assets/plan.svg" alt="Plan du quartier : Papillon au 8 rue Mouffetard, entre les stations Cardinal Lemoine et Place Monge." data-alt-fr="Plan du quartier : Papillon au 8 rue Mouffetard, entre les stations Cardinal Lemoine et Place Monge." data-alt-en="Neighbourhood map: Papillon at 8 rue Mouffetard, between Cardinal Lemoine and Place Monge stations." width="1200" height="692" loading="lazy" decoding="async">
+          </picture>
+          <figcaption data-fr="Le quartier · données © les contributeurs OpenStreetMap" data-en="The neighbourhood · data © OpenStreetMap contributors">Le quartier · données © les contributeurs OpenStreetMap</figcaption>
+        </figure>
+        <div class="near">
+          <p class="near__r"><span class="near__m">10</span><span class="near__n">Cardinal Lemoine</span><span class="near__d" data-fr="290 m · 4 min à pied" data-en="290 m · 4 min walk">290 m · 4 min à pied</span></p>
+          <p class="near__r"><span class="near__m">7</span><span class="near__n">Place Monge</span><span class="near__d" data-fr="310 m · 5 min à pied" data-en="310 m · 5 min walk">310 m · 5 min à pied</span></p>
+          <p class="near__r"><span class="near__m">7·10</span><span class="near__n">Jussieu</span><span class="near__d" data-fr="450 m · 7 min à pied" data-en="450 m · 7 min walk">450 m · 7 min à pied</span></p>
+        </div>
+        <div class="mapbox__cta">
+          <a class="btn btn--ember" href="https://www.google.com/maps/dir/?api=1&destination=8+rue+Mouffetard+75005+Paris&destination_place_id=ChIJz-nteABx5kcR0SuolnaErkI" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span data-fr="Itinéraire, Google Maps" data-en="Directions, Google Maps">Itinéraire, Google Maps</span>
+          </a>
+          <a class="btn btn--line" href="https://maps.apple.com/?daddr=8%20rue%20Mouffetard%2C%2075005%20Paris&amp;dirflg=w" target="_blank" rel="noopener">
+            <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span data-fr="Ouvrir dans Plans" data-en="Open in Maps">Ouvrir dans Plans</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="tile-band" aria-hidden="true"></div>
+
+<a class="spin" id="spin" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande."
+   target="_blank" rel="noopener"
+   aria-label="Commander sur WhatsApp"
+   data-fr-label="Commander sur WhatsApp" data-en-label="Order on WhatsApp">
+  <svg class="spin__t" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="spin-arc" fill="none" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+    <text><textPath href="#spin-arc" id="spin-arc-t" startOffset="0">COMMANDER · WHATSAPP · COMMANDER · WHATSAPP · </textPath></text>
+  </svg>
+  <svg class="spin__i" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<button class="mtoggle" id="mtoggle" type="button"
+        aria-label="Mettre les animations en pause"
+        data-fr-label="Mettre les animations en pause"
+        data-en-label="Pause the animations">
+  <svg class="ic-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+  <svg class="ic-play" aria-hidden="true"><use href="#i-play"/></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h3>Kebab Papillon</h3>
+        <p data-fr="Cuisine familiale turque<br>8 rue Mouffetard, 75005 Paris" data-en="Turkish home cooking<br>8 rue Mouffetard, 75005 Paris">Cuisine familiale turque<br>8 rue Mouffetard, 75005 Paris</p>
+      </div>
+      <div>
+        <p><a href="tel:+33667053658" data-fr="06 67 05 36 58" data-en="+33 6 67 05 36 58">06 67 05 36 58</a><br>
+        <a href="https://wa.me/33667053658" target="_blank" rel="noopener">WhatsApp</a></p>
+      </div>
+      <div>
+        <p data-fr="Ouvert tous les jours<br>Vendredi et samedi jusqu’à 2h" data-en="Open every day<br>Friday and Saturday until 2am">Ouvert tous les jours<br>Vendredi et samedi jusqu’à 2h</p>
+      </div>
+    </div>
+    <p class="credit" data-fr="Proposition de site web réalisée par Gökhan Kayacı." data-en="Website proposal by Gökhan Kayacı.">Proposition de site web réalisée par Gökhan Kayacı.</p>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Actions">
+  <a class="btn btn--ember" href="tel:+33667053658">
+    <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg>
+    <span data-fr="Appeler" data-en="Call">Appeler</span>
+  </a>
+  <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20passer%20une%20commande." target="_blank" rel="noopener">
+    <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
+  </a>
+  <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&destination=8+rue+Mouffetard+75005+Paris&destination_place_id=ChIJz-nteABx5kcR0SuolnaErkI" target="_blank" rel="noopener">
+    <svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>
+    <span data-fr="Y aller" data-en="Directions">Y aller</span>
+  </a>
+</nav>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Restaurant",
+  "name":"Kebab Papillon",
+  "description":"Cuisine familiale turque rue Mouffetard : kebab, adana, mezzés et baklava préparés sur place. Sur place, à emporter et traiteur.",
+  "servesCuisine":["Turque","Méditerranéenne","Kebab"],
+  "url":"https://g-b-l-m.github.io/kebab-papillon/",
+  "image":"https://g-b-l-m.github.io/kebab-papillon/assets/hero-poster.jpg",
+  "telephone":"+33667053658",
+  "priceRange":"€",
+  "currenciesAccepted":"EUR",
+  "paymentAccepted":"Espèces, Carte bancaire, Sans contact",
+  "address":{"@type":"PostalAddress","streetAddress":"8 rue Mouffetard","addressLocality":"Paris","postalCode":"75005","addressCountry":"FR"},
+  "geo":{"@type":"GeoCoordinates","latitude":48.8446715,"longitude":2.3490574},
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday"],"opens":"11:00","closes":"00:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"11:00","closes":"02:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"11:30","closes":"02:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday"],"opens":"11:30","closes":"00:00"}
+  ],
+  "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"356","bestRating":"5"},
+  "hasMenu":{"@type":"Menu","hasMenuSection":[
+    {"@type":"MenuSection","name":"Sandwichs","hasMenuItem":[
+      {"@type":"MenuItem","name":"Kebab","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Adana","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Poulet","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Kofta","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Agneau","offers":{"@type":"Offer","price":"10.50","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Galette","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Berlinois","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}}
+    ]},
+    {"@type":"MenuSection","name":"Menu étudiant","hasMenuItem":[
+      {"@type":"MenuItem","name":"Panini kebab","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Lahmacun","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Lahmacun gourmand","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}}
+    ]},
+    {"@type":"MenuSection","name":"Desserts","hasMenuItem":[
+      {"@type":"MenuItem","name":"Baklava","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Künefe","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Kumpir","offers":{"@type":"Offer","price":"7.50","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Boulettes de viande crues (çiğ köfte, 6 pièces)","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},
+      {"@type":"MenuItem","name":"Kebab maison","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}}
+    ]}
+  ]}
+}
+</script>
+
+<script>
+(function(){
+  var LANG='fr';
+
+  /* ---- barre haute ---- */
+  var bar=document.getElementById('topbar');
+  var onScroll=function(){bar.classList.toggle('is-stuck',window.scrollY>8)};
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---- horaires : ouvert / fermé, à l'heure de Paris ---- */
+  /* minutes depuis minuit ; une fermeture > 1440 déborde sur le lendemain */
+  var HOURS=[
+    {o:690,c:1440},  /* dimanche  11h30 – minuit */
+    {o:690,c:1440},  /* lundi     11h30 – minuit */
+    {o:660,c:1440},  /* mardi     11h00 – minuit */
+    {o:660,c:1440},  /* mercredi  11h00 – minuit */
+    {o:660,c:1440},  /* jeudi     11h00 – minuit */
+    {o:660,c:1560},  /* vendredi  11h00 – 2h */
+    {o:690,c:1560}   /* samedi    11h30 – 2h */
+  ];
+  var DAYS={
+    fr:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],
+    en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+  };
+
+  function parisNow(){
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false});
+    var p={}; f.formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
+    var idx={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[p.weekday];
+    return {d:idx,m:parseInt(p.hour,10)*60+parseInt(p.minute,10)};
+  }
+
+  function fmt(mins,lang){
+    var h=Math.floor(mins/60)%24, m=mins%60;
+    if(h===0 && m===0) return lang==='fr' ? 'minuit' : 'midnight';
+    if(lang==='fr') return m ? h+'h'+(m<10?'0':'')+m : h+'h';
+    var ap=h<12?'am':'pm', hh=h%12; if(hh===0)hh=12;
+    return m ? hh+':'+(m<10?'0':'')+m+ap : hh+ap;
+  }
+
+  function openState(){
+    var n=parisNow(), prev=(n.d+6)%7, s=HOURS[n.d], ps=HOURS[prev];
+    if(ps && ps.c>1440 && n.m < ps.c-1440) return {open:true,until:ps.c};
+    if(s && n.m>=s.o && n.m<s.c) return {open:true,until:s.c};
+    for(var i=0;i<8;i++){
+      var d=(n.d+i)%7, h=HOURS[d];
+      if(!h) continue;
+      if(i===0 && n.m>=h.o) continue;
+      return {open:false,day:d,at:h.o,today:i===0};
+    }
+    return {open:false};
+  }
+
+  function renderStatus(){
+    var el=document.getElementById('status');
+    if(!el) return;
+    var t=el.querySelector('.status__t'), s=openState();
+    el.hidden=false;
+    el.classList.toggle('is-open',s.open);
+    el.classList.toggle('is-shut',!s.open);
+    if(s.open){
+      t.textContent = LANG==='fr'
+        ? 'Ouvert · ferme à '+fmt(s.until,'fr')
+        : 'Open now · closes at '+fmt(s.until,'en');
+    }else if(s.at!=null){
+      var day = s.today ? (LANG==='fr'?"aujourd’hui":'today') : DAYS[LANG][s.day];
+      t.textContent = LANG==='fr'
+        ? 'Fermé · ouvre '+day+' à '+fmt(s.at,'fr')
+        : 'Closed · opens '+day+' at '+fmt(s.at,'en');
+    }else{
+      t.textContent = LANG==='fr' ? 'Fermé' : 'Closed';
+    }
+  }
+
+  /* ---- langue ---- */
+  var btns=document.querySelectorAll('.lang button');
+  function setLang(l){
+    LANG=l;
+    document.documentElement.lang=l;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-'+l+']'),function(el){
+      el.innerHTML=el.getAttribute('data-'+l);
+    });
+    Array.prototype.forEach.call(btns,function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang')===l));
+    });
+    /* les libellés d'accessibilité suivent la langue eux aussi */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-'+l+'-label]'),function(el){
+      el.setAttribute('aria-label', el.getAttribute('data-'+l+'-label'));
+    });
+    var arc=document.getElementById('spin-arc-t');
+    if(arc) arc.textContent = l==='fr'
+      ? 'COMMANDER · WHATSAPP · COMMANDER · WHATSAPP · '
+      : 'ORDER · WHATSAPP · ORDER · WHATSAPP · ';
+    /* l'onglet et la description suivent aussi la langue */
+    var TITRE={
+      fr:'Kebab Papillon · Cuisine familiale turque, 8 rue Mouffetard Paris 5',
+      en:'Kebab Papillon · Turkish home cooking, 8 rue Mouffetard Paris 5'
+    };
+    var DESC={
+      fr:'Kebab, adana, mezzés et baklava faits sur place, rue Mouffetard. 4,9/5 sur 356 avis. Sur place, à emporter, traiteur. Ouvert jusqu’à 2h le week-end.',
+      en:'Kebab, adana, mezze and baklava made on site, rue Mouffetard. 4.9/5 from 356 reviews. Dine in, takeaway, catering. Open until 2am at the weekend.'
+    };
+    document.title=TITRE[l];
+    var md=document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute('content',DESC[l]);
+
+    /* le texte alternatif suit la langue : sinon un lecteur d'écran anglais
+       reçoit des descriptions en français sur une page en anglais */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-alt-'+l+']'),function(el){
+      el.setAttribute('alt', el.getAttribute('data-alt-'+l));
+    });
+    renderStatus();
+    try{localStorage.setItem('papillon-lang',l)}catch(e){}
+  }
+  Array.prototype.forEach.call(btns,function(b){
+    b.addEventListener('click',function(){setLang(b.getAttribute('data-lang'))});
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('papillon-lang')}catch(e){}
+  if(saved!=='fr'&&saved!=='en'){
+    saved=(navigator.language||'fr').toLowerCase().indexOf('en')===0?'en':'fr';
+  }
+  setLang(saved);
+  setInterval(renderStatus,60000);
+
+  /* ---- la boucle du panneau : elle ne descend que si on la regarde ---- */
+  /* mouvement réduit : aucune vidéo ne descend, l'affiche suffit */
+  var loops=document.querySelectorAll('.sig__v');
+  if(loops.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+     && 'IntersectionObserver' in window){
+    var lio=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var v=e.target;
+        if(e.isIntersecting){
+          if(!v.src) v.src=v.getAttribute('data-src');
+          if(window.PAPILLON_MOTION&&window.PAPILLON_MOTION.register) window.PAPILLON_MOTION.register(v);
+          if(window.PAPILLON_MOTION&&window.PAPILLON_MOTION.off) return;
+          var pr=v.play();
+          if(pr&&pr.catch) pr.catch(function(){});
+        }else if(v.src){
+          v.pause();
+          v.removeAttribute('src');
+          v.load();          /* une vidéo en pause garde le décodeur : load() le rend */
+        }
+      });
+    },{rootMargin:'200px 0px'});
+    Array.prototype.forEach.call(loops,function(v){lio.observe(v)});
+  }
+
+  /* ---- les ancres : saut direct et déplacement du focus ----
+     Un lien d'évitement qui déplace la vue sans déplacer le focus ne sert à
+     rien au clavier. On fait les deux, à la main. */
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest && ev.target.closest('a[href^="#"]');
+    if(!a) return;
+    var id=a.getAttribute('href').slice(1);
+    if(!id) return;
+    var el=document.getElementById(id);
+    if(!el) return;
+    ev.preventDefault();
+    el.scrollIntoView();
+    if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1');
+    el.focus({preventScroll:true});
+    if(history.replaceState) history.replaceState(null,'','#'+id);
+  });
+
+  /* ---- pause du mouvement : un seul bouton pour toutes les boucles ---- */
+  /* Le bouton ne s'affiche que si une boucle tourne vraiment. En mouvement
+     réduit rien ne descend, donc rien à arrêter et rien à afficher. */
+  var mBtn=document.getElementById('mtoggle');
+  window.PAPILLON_MOTION={off:false,btn:mBtn,loops:[]};
+  if(mBtn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var M=window.PAPILLON_MOTION;
+    M.show=function(){ mBtn.classList.add('is-on') };
+    M.register=function(v){ if(M.loops.indexOf(v)<0) M.loops.push(v); M.show(); };
+    mBtn.addEventListener('click',function(){
+      M.off=!M.off;
+      document.body.classList.toggle('motion-off',M.off);
+      M.loops.forEach(function(v){
+        if(!v.getAttribute('src')) return;
+        if(M.off) v.pause(); else { var q=v.play(); if(q&&q.catch) q.catch(function(){}); }
+      });
+      var l=M.off ? (LANG==='fr'?'Relancer les animations':'Resume the animations')
+                  : (LANG==='fr'?'Mettre les animations en pause':'Pause the animations');
+      mBtn.setAttribute('aria-label',l);
+      mBtn.setAttribute('aria-pressed',String(M.off));
+    });
+    mBtn.setAttribute('aria-pressed','false');
+  }
+
+  /* ---- la pastille tournante : elle sort une fois le héros passé ---- */
+  var spin=document.getElementById('spin');
+  if(spin){
+    /* pas pendant le héros : il a déjà ses deux boutons. La pastille arrive
+       quand la première assiette entre en scène. */
+    var sigs=document.getElementById('incontournables');
+    var showSpin=function(){
+      var on = sigs
+        ? sigs.getBoundingClientRect().top < window.innerHeight*0.5
+        : window.scrollY>window.innerHeight*0.9;
+      spin.classList.toggle('is-on',on);
+      /* elle tourne : il faut de quoi l'arrêter (WCAG 2.2.2) */
+      if(on && window.PAPILLON_MOTION && window.PAPILLON_MOTION.show) window.PAPILLON_MOTION.show();
+    };
+    showSpin();
+    window.addEventListener('scroll',showSpin,{passive:true});
+  }
+
+  /* ---- le rail de la galerie : poussé par le défilement, rendu au doigt ---- */
+  var rail=document.getElementById('rail');
+  if(rail && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var galSec=rail.parentNode, taken=false, rafG=null;
+    ['pointerdown','wheel','keydown','touchstart'].forEach(function(ev){
+      rail.addEventListener(ev,function(){taken=true},{passive:true,once:true});
+    });
+    var drive=function(){
+      rafG=null;
+      if(taken) return;
+      var max=rail.scrollWidth-rail.clientWidth;
+      if(max<=0) return;
+      var r=galSec.getBoundingClientRect();
+      var span=r.height+window.innerHeight;
+      if(span<=0) return;
+      var p=(window.innerHeight-r.top)/span;
+      /* le rail ne bouge que pendant la traversée utile, pas sur toute la page */
+      var k=Math.min(1,Math.max(0,(p-0.18)/0.58));
+      rail.scrollLeft=k*max*0.9;
+    };
+    var askG=function(){ if(rafG===null) rafG=requestAnimationFrame(drive) };
+    window.addEventListener('scroll',askG,{passive:true});
+    window.addEventListener('resize',askG);
+    askG();
+  }
+
+  /* ---- apparition ---- */
+  var grids=document.querySelectorAll('.rv--stagger');
+  Array.prototype.forEach.call(grids,function(g){
+    Array.prototype.forEach.call(g.children,function(c){c.classList.add('rv-item')});
+  });
+  var items=document.querySelectorAll('.rv,.rv--stagger');
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    Array.prototype.forEach.call(document.querySelectorAll('.rv,.rv-item'),function(e){e.classList.add('is-in')});
+    return;
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target; el.classList.add('is-in');
+      if(el.classList.contains('rv--stagger')){
+        Array.prototype.forEach.call(el.children,function(c,i){
+          c.style.transitionDelay=Math.min(i*45,400)+'ms'; c.classList.add('is-in');
+        });
+      }
+      io.unobserve(el);
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  Array.prototype.forEach.call(items,function(el){io.observe(el)});
+})();
+</script>
+
+<script>
+/* ==========================================================
+   HÉROS : trois mises en scène, une seule par visiteur
+   scrub  : grand écran, le feu suit le défilement
+   loop   : téléphone, boucle silencieuse (iOS ne cherche pas d'image de façon fiable)
+   still  : mouvement réduit, l'affiche seule, rien ne descend
+   ========================================================== */
+(function(){
+  var SCRUB_URL='assets/hero-scrub.mp4', SCRUB_BYTES=4489102;
+  var LOOP_URL='assets/hero-mobile.mp4';
+  var POSTER_WIDE='assets/hero-poster.jpg', POSTER_TALL='assets/hero-poster-mobile.jpg';
+
+  var heroEl=document.querySelector('.hero');
+  if(!heroEl) return;
+  var stage=heroEl.querySelector('.stage');
+  var poster=heroEl.querySelector('.poster');
+  var video=document.getElementById('scrub');
+  var loopEl=document.getElementById('hloop');
+  var ring=heroEl.querySelector('.ring circle');
+  var chev=heroEl.querySelector('.chev');
+  var bands=[].slice.call(heroEl.querySelectorAll('.beat')).map(function(el){
+    return {el:el,a:parseFloat(el.dataset.a),b:parseFloat(el.dataset.b),op:-1,k:-1};
+  });
+
+  var Q_REDUCED='(prefers-reduced-motion: reduce)';
+  /* une seule correspondance suffit : ce n'est pas un écran à défilement image par image.
+     La quatrième ligne compte : un téléphone couché passe tous les tests de largeur
+     mais n'a aucune hauteur pour le parcours. */
+  var Q_SMALL=[
+    '(max-width: 720px)',
+    '(orientation: portrait) and (max-width: 1024px)',
+    '(orientation: portrait) and (pointer: coarse)',
+    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)'
+  ];
+  var mode=null;
+
+  function isSmall(){
+    for(var i=0;i<Q_SMALL.length;i++) if(matchMedia(Q_SMALL[i]).matches) return true;
+    return false;
+  }
+  /* l'affiche suit la forme de l'écran, pas le mode : en mode fixe aucun film ne
+     descend, et un grand écran recevrait sinon le cadrage vertical du téléphone */
+  function paintPoster(){
+    poster.style.backgroundImage="url('"+(isSmall()?POSTER_TALL:POSTER_WIDE)+"')";
+  }
+
+  /* ---- le blob en flux, derrière un anneau honnête ----
+     Certains hébergeurs ne servent pas les requêtes partielles : sans blob,
+     chaque recherche d'image retombe à zéro et le défilement ne fait rien. */
+  var started=false;
+  function startFetch(){ if(started) return; started=true; loadBlob().catch(failVideo); }
+  function posterRace(){
+    var img=new Image();
+    img.onload=startFetch; img.onerror=startFetch;
+    img.src=isSmall()?POSTER_TALL:POSTER_WIDE;
+    setTimeout(startFetch,4000);
+  }
+  function loadBlob(){
+    var ctrl=new AbortController();
+    var watchdog=setTimeout(function(){ctrl.abort()},20000);
+    return fetch(SCRUB_URL,{signal:ctrl.signal}).then(function(res){
+      if(!res.ok||!res.body) throw new Error('no body');
+      var total=Number(res.headers.get('Content-Length'))||SCRUB_BYTES;
+      var reader=res.body.getReader(),chunks=[],got=0,last=0;
+      return (function pump(){
+        return reader.read().then(function(r){
+          if(r.done) return;
+          clearTimeout(watchdog);
+          watchdog=setTimeout(function(){ctrl.abort()},20000);
+          chunks.push(r.value); got+=r.value.length;
+          var frac=Math.min(1,got/total),now=performance.now();
+          if(now-last>100||frac===1){
+            last=now;
+            ring.style.setProperty('--ld',Math.round(126*(1-frac)));
+          }
+          return pump();
+        });
+      })().then(function(){
+        clearTimeout(watchdog);
+        ring.style.setProperty('--ld',0);
+        video.src=URL.createObjectURL(new Blob(chunks));
+        video.load();
+        video.addEventListener('canplay',function(){
+          requestSeek(progress()*video.duration);
+          stage.classList.add('video-ready');
+        },{once:true});
+      });
+    });
+  }
+  /* Le film n'arrive pas (connexion de cave, fichier absent) : on ne laisse pas
+     quatre écrans de défilement vide sur une affiche fixe. On passe à la mise en
+     page posée, qui est complète à elle seule. */
+  function failVideo(){
+    stage.classList.add('video-failed');
+    if(mode==='scrub'){
+      teardown('scrub');
+      mode='still';
+      document.body.dataset.hero='still';
+    }
+  }
+  video.addEventListener('error',failVideo);
+  loopEl.addEventListener('error',function(){
+    mode='still'; document.body.dataset.hero='still'; paintPoster();
+  });
+
+  /* ---- lissage du temps affiché : une boucle rAF qui se repose ---- */
+  var target=0,shown=0,rafId=null,lastTick=0,onScreen=true;
+  function tick(now){
+    var dt=Math.min(100,now-(lastTick||now));
+    lastTick=now;
+    shown+=(target-shown)*(1-Math.pow(1-0.16,dt/16.667));
+    if(Math.abs(target-shown)<0.0005){ shown=target; rafId=null; lastTick=0; }
+    else rafId=requestAnimationFrame(tick);
+    if(video.duration) requestSeek(shown*video.duration);
+    updateBands(shown);
+  }
+  function progress(){
+    var range=heroEl.offsetHeight-window.innerHeight;
+    if(range<=0) return 0;
+    return Math.min(1,Math.max(0,(window.scrollY-heroEl.offsetTop)/range));
+  }
+  function heroScroll(){
+    target=progress();
+    if(rafId===null&&onScreen) rafId=requestAnimationFrame(tick);
+  }
+
+  /* ---- recherches d'image sous écluse : jamais deux en vol ---- */
+  var seekBusy=false,pending=null;
+  function requestSeek(t){
+    if(mode!=='scrub'||!video.duration) return;
+    if(seekBusy){ pending=t; return; }
+    seekBusy=true;
+    try{ video.currentTime=t; }catch(e){ seekBusy=false; }
+  }
+  video.addEventListener('seeked',function(){
+    seekBusy=false;
+    if(pending!==null){ var t=pending; pending=null; requestSeek(t); }
+  });
+  video.addEventListener('error',function(){ seekBusy=false; pending=null; });
+
+  /* ---- bandes : écriture DOM seulement au changement ---- */
+  function smoothstep(p,e0,e1){ var t=Math.min(1,Math.max(0,(p-e0)/(e1-e0))); return t*t*(3-2*t); }
+  function updateBands(p){
+    for(var i=0;i<bands.length;i++){
+      var B=bands[i],f=Math.min(0.02,(B.b-B.a)/3);
+      /* la première bande n'a pas d'entrée, la dernière pas de sortie :
+         le parcours commence et finit sur du texte déjà posé */
+      var op=(i===0?1:smoothstep(p,B.a,B.a+f))*(i===bands.length-1?1:(1-smoothstep(p,B.b-f,B.b)));
+      var k=Math.min(1,Math.max(0,(p-B.a)/Math.min(0.025,(B.b-B.a)*0.35)));
+      if(i===0) k=Math.max(k,loadK);
+      if(Math.abs(op-B.op)>0.004){ B.op=op; B.el.style.opacity=op.toFixed(3); }
+      if(Math.abs(k-B.k)>0.008){ B.k=k; B.el.style.setProperty('--k',k.toFixed(3)); }
+    }
+    if(chev) chev.style.opacity=String(Math.max(0,1-p*18));
+  }
+  function resetBands(){ for(var i=0;i<bands.length;i++){ bands[i].op=-1; bands[i].k=-1; } }
+  /* Le parcours écrit l'opacité en style en ligne. Si on quitte le mode défilement
+     (une tablette qui pivote, une fenêtre qu'on rétrécit), ces valeurs restent et
+     deux bandes sur trois disparaissent pour de bon. On rend la main au CSS. */
+  function releaseBands(){
+    for(var i=0;i<bands.length;i++){
+      bands[i].el.style.removeProperty('opacity');
+      bands[i].el.style.removeProperty('--k');
+    }
+    if(chev) chev.style.removeProperty('opacity');
+    resetBands();
+  }
+
+  /* la première bande s'assemble au chargement, puis passe au défilement */
+  var loadK=0,loadStart=0,loadDone=false;
+  function loadRamp(ts){
+    if(loadDone) return;
+    if(!loadStart) loadStart=ts;
+    loadK=Math.min(1,(ts-loadStart)/900);
+    updateBands(shown);
+    if(loadK<1) requestAnimationFrame(loadRamp); else loadDone=true;
+  }
+  /* rAF ne tourne pas dans un onglet caché : sans ce minuteur, un visiteur qui
+     ouvre la page en arrière-plan revient sur un titre resté en morceaux */
+  function forceLoaded(){
+    if(loadDone) return;
+    loadDone=true; loadK=1; resetBands(); updateBands(shown);
+  }
+
+  /* ---- le mode, décidé en direct ---- */
+  function pickMode(){
+    if(matchMedia(Q_REDUCED).matches) return 'still';
+    return isSmall()?'loop':'scrub';
+  }
+  function teardown(prev){
+    if(prev==='scrub'){
+      window.removeEventListener('scroll',heroScroll);
+      if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
+      releaseBands();
+    }else if(prev==='loop'){
+      loopEl.pause();
+      loopEl.removeAttribute('src');
+      loopEl.load();            /* une vidéo en pause garde le décodeur : load() le rend */
+      stage.classList.remove('loop-ready');
+    }
+  }
+  function armScrub(){
+    window.addEventListener('scroll',heroScroll,{passive:true});
+    resetBands();
+    requestAnimationFrame(loadRamp);
+    setTimeout(forceLoaded,1400);
+    posterRace();
+    heroScroll();
+  }
+  function armLoop(){
+    loopEl.src=LOOP_URL;
+    loopEl.load();
+    var M=window.PAPILLON_MOTION;
+    if(M&&M.register) M.register(loopEl);
+    if(M&&M.off) return;                  /* déjà en pause : on ne relance pas */
+    var p=loopEl.play();
+    if(p&&p.catch) p.catch(function(){          /* iOS en économie d'énergie refuse : on le dit */
+      mode='still'; document.body.dataset.hero='still';
+    });
+    loopEl.addEventListener('playing',function(){ stage.classList.add('loop-ready'); },{once:true});
+  }
+  function applyHeroMode(){
+    var next=pickMode();
+    if(next===mode) return;
+    teardown(mode);
+    mode=next;
+    document.body.dataset.hero=mode;
+    paintPoster();
+    if(mode==='scrub') armScrub();
+    else if(mode==='loop') armLoop();
+  }
+  /* les listes restent référencées : une MediaQueryList non retenue perd ses écouteurs */
+  var MQLS=[Q_REDUCED].concat(Q_SMALL).map(function(q){ return matchMedia(q); });
+  MQLS.forEach(function(m){
+    if(m.addEventListener) m.addEventListener('change',applyHeroMode);
+    else m.addListener(applyHeroMode);
+  });
+  /* On GARDE la référence : un IntersectionObserver sans référence JS peut être
+     ramassé par le GC même avec une cible observée. S'il disparaît après un
+     premier appel négatif (page rechargée en cours de page, donc héros hors
+     écran), onScreen reste bloqué à false et le héros ne bouge plus jamais. */
+  var heroObs=new IntersectionObserver(function(es){ onScreen=es[0].isIntersecting; },{threshold:0});
+  heroObs.observe(heroEl);
+  applyHeroMode();
+})();
+</script>
+
+</body>
+</html>

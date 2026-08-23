@@ -1,0 +1,15 @@
+# ham kaynak ve calisma dosyalari
+_gmaps_raw.json
+.DS_Store
+review/
+.claude/
+
+# ic dokumanlar — depo PUBLIC, bunlar disari cikmaz
+GERCEKLER.md
+MESAJ.md
+DEVAM.md
+CLAUDE.md
+GORSEL-KURTARMA.md
+AI-ROTUS-PROMPTLARI.md
+PROMPT-ARAYUZ-TEMIZLEME.md
+fotograf duzenleme promtu/
