@@ -201,8 +201,8 @@ body::after{
 /* Le film sort de la caméra en lumière de vitrine : trop clair pour porter du
    texte blanc, et les deux panneaux de menu tiennent les bords du cadre. Un
    léger étalonnage et un rien d'échelle règlent les deux d'un coup. */
-.door__v{object-fit:cover;object-position:50% 52%;transform:scale(1.08);
-  filter:brightness(.82) saturate(1.06) contrast(1.04);
+.door__v{object-fit:cover;object-position:50% 52%;
+  filter:brightness(.86) saturate(1.06) contrast(1.03);
   opacity:0;transition:opacity .9s ease}
 .stage.door-ready .door__v{opacity:1}
 /* L'arrivée. La dernière image du film reste à l'écran pendant qu'on lit le
@@ -211,8 +211,8 @@ body::after{
    visiteur doit lire le téléphone. */
 .door__end{background:url('img/salle-fin.webp') 50% 52%/cover no-repeat;
   opacity:var(--end,0);
-  filter:brightness(.82) saturate(1.06) contrast(1.04) blur(calc(var(--fin,0) * 7px));
-  transform:scale(calc(1.08 + var(--fin,0) * .07));
+  filter:brightness(.86) saturate(1.06) contrast(1.03) blur(calc(var(--fin,0) * 7px));
+  transform:scale(calc(1 + var(--fin,0) * .07));
   will-change:transform,filter}
 .door__veil{background:var(--ink);opacity:var(--veil,0)}
 }
