@@ -13,13 +13,13 @@
 <meta property="og:title" content="Kebab Papillon · 8 rue Mouffetard, Paris 5">
 <meta property="og:description" content="Cuisine familiale turque au cœur du Quartier Latin. 4,9/5 sur 356 avis.">
 <meta property="og:url" content="https://g-b-l-m.github.io/kebab-papillon/">
-<meta property="og:image" content="https://g-b-l-m.github.io/kebab-papillon/assets/hero-poster.jpg">
+<meta property="og:image" content="https://g-b-l-m.github.io/kebab-papillon/assets/entree-poster.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141215'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' font-weight='700' fill='%23E2622C' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="assets/entree-poster.webp" fetchpriority="high">
 <style>
 :root{
   --ink:#141215;
@@ -34,12 +34,39 @@
   --cream:#F5EDE4;
   --muted:rgba(245,237,228,.60);
   --line:rgba(201,162,39,.20);
+  --line-soft:rgba(201,162,39,.13);
+  --card:rgba(245,237,228,.02);
   --display:"Cormorant Garamond",Georgia,serif;
   --body:"Jost",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --pad:clamp(1.25rem,5vw,4rem);
   --r:10px;
   --shadow:0 24px 60px -28px rgba(0,0,0,.9);
 }
+
+/* ---------- la portée claire ----------
+   La carte est la seule section qu'on lit ligne à ligne : un fond sombre y
+   fatigue l'œil et éteint les vignettes des plats. Elle passe donc sur
+   l'enduit de la salle — #F3E5DC, relevé sur la photo du mur, pas choisi
+   dans un nuancier. Rien n'est réécrit : les mêmes variables prennent
+   d'autres valeurs le temps d'une section, et tout ce qui vit dedans suit. */
+.clair{
+  --ink:#F3E5DC;
+  --ink-2:#EADAD0;
+  --ink-3:#E2CCC1;
+  --cream:#2E2024;          /* 12,6:1 sur l'enduit */
+  --muted:rgba(46,32,36,.68);
+  --brass:#7A5C1E;          /* le laiton assombri : 5,1:1 sur l'enduit, il porte les prix */
+  --line:rgba(138,106,42,.30);
+  --line-soft:rgba(138,106,42,.20);
+  --card:#EADAD0;
+  --ember:#A32B1F;          /* 5,8:1 sur l'enduit */
+  --ember-lit:#A32B1F;
+  --cta:#C0392B;
+  --cta-hover:#96261B;
+  background:var(--ink);color:var(--cream);
+}
+:root{--mbar:0px}
+@media(max-width:47.5rem){:root{--mbar:calc(4.6rem + env(safe-area-inset-bottom))}}
 *,*::before,*::after{box-sizing:border-box}
 /* fond sombre : les barres de défilement et les contrôles natifs suivent */
 :root{color-scheme:dark}
@@ -154,28 +181,46 @@ body::after{
 
 /* ---------- héros ---------- */
 /* ---------- héros : la scène ---------- */
-/* Trois mises en scène, une seule par visiteur : défilement image par image sur
-   grand écran, boucle silencieuse sur téléphone, affiche fixe si le visiteur
-   demande moins de mouvement. Le JS écrit le mode sur <body data-hero>.
-   L'état par défaut, écrit ici, est la mise en page posée : si le JS ne tourne
-   pas du tout, le héros reste un héros et non un écran vide. */
+/* Deux mises en scène, une seule par visiteur : on franchit la porte au
+   défilement, ou l'on reste devant si le visiteur demande moins de mouvement.
+   Le JS écrit le mode sur <body data-hero>. L'état par défaut, écrit ici, est
+   la mise en page posée : si le JS ne tourne pas du tout, le héros reste un
+   héros et non un écran vide. */
 .hero{position:relative;padding:0}
 .stage{position:relative;min-height:calc(100svh - 3.9rem);overflow:hidden;
   display:flex;align-items:flex-end}
-.stage>.poster,.stage>video{position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center 55%}
-.poster{background-size:cover;background-position:center 55%;background-color:var(--ink);z-index:0}
-.stage>video{z-index:1;opacity:0;transition:opacity .9s ease}
-.stage.video-ready #scrub,.stage.loop-ready #hloop{opacity:1}
+
+/* La marche est filmée, pas simulée : la caméra franchit vraiment la porte du
+   8 rue Mouffetard. Le défilement ne fait que déplacer la tête de lecture, ce
+   qui donne la parallaxe et la profondeur qu'un agrandissement de photo ne
+   peut pas produire. Le fichier est encodé image-clé par image-clé : une
+   recherche tombe alors sur une image complète, sans grappe à décoder. */
+.door{position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:var(--ink) url('assets/entree-poster.webp') 50% 52%/cover no-repeat}
+.door>*{position:absolute;inset:0;width:100%;height:100%}
+/* Le film sort de la caméra en lumière de vitrine : trop clair pour porter du
+   texte blanc, et les deux panneaux de menu tiennent les bords du cadre. Un
+   léger étalonnage et un rien d'échelle règlent les deux d'un coup. */
+.door__v{object-fit:cover;object-position:50% 52%;transform:scale(1.08);
+  filter:brightness(.82) saturate(1.06) contrast(1.04);
+  opacity:0;transition:opacity .9s ease}
+.stage.door-ready .door__v{opacity:1}
+/* L'arrivée. La dernière image du film reste à l'écran pendant qu'on lit le
+   texte : elle ne gèle pas, elle avance encore un peu et se voile lentement.
+   Sans ce mouvement résiduel, la scène retombe à plat au moment précis où le
+   visiteur doit lire le téléphone. */
+.door__end{background:url('img/salle-fin.webp') 50% 52%/cover no-repeat;
+  opacity:var(--end,0);
+  filter:brightness(.82) saturate(1.06) contrast(1.04) blur(calc(var(--fin,0) * 7px));
+  transform:scale(calc(1.08 + var(--fin,0) * .07));
+  will-change:transform,filter}
+.door__veil{background:var(--ink);opacity:var(--veil,0)}
+}
 .scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  opacity:calc(.34 + var(--txt,1) * .66);
   background:linear-gradient(180deg,rgba(20,18,21,.72) 0%,rgba(20,18,21,.22) 26%,
     rgba(20,18,21,.55) 62%,rgba(20,18,21,.96) 100%)}
 
-/* l'anneau de chargement : une attente honnête, jamais un écran vide */
-.ring{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px 0 0 -22px;
-  z-index:4;color:var(--ember);transform:rotate(-90deg);opacity:0;transition:opacity .5s ease}
-body[data-hero="scrub"] .ring{opacity:.85}
-.stage.video-ready .ring,.stage.loop-ready .ring,.stage.video-failed .ring{opacity:0}
 
 /* mise en page posée : les bandes se suivent, la première porte le titre,
    les suivantes deviennent du texte courant */
@@ -213,7 +258,7 @@ body[data-hero="scrub"] .chev{display:block}
    case de grille et le défilement en allume une pendant qu'il éteint l'autre */
 body[data-hero="scrub"] .hero{height:420vh}
 body[data-hero="scrub"] .stage{position:sticky;top:0;height:100svh;min-height:0}
-body[data-hero="scrub"] .beats{display:grid;padding-bottom:clamp(4.5rem,9vw,7rem)}
+body[data-hero="scrub"] .beats{display:grid;padding-bottom:calc(clamp(4.5rem,9vw,7rem) + var(--mbar))}
 body[data-hero="scrub"] .beat{grid-area:1/1;align-self:end;opacity:0;margin-top:0;
   will-change:opacity}
 body[data-hero="scrub"] .beat>*{animation:none}
@@ -227,9 +272,6 @@ body[data-hero="scrub"] .beat+.beat .h{font-family:var(--display);font-weight:60
     linear-gradient(180deg,rgba(20,18,21,.55) 0%,rgba(20,18,21,.05) 30%,rgba(20,18,21,.42) 72%,rgba(20,18,21,.92) 100%)}
 }
 
-/* chaque mode ne télécharge que son propre fichier */
-body[data-hero="scrub"] #hloop,body[data-hero="loop"] #scrub{display:none}
-body[data-hero="still"] #scrub,body[data-hero="still"] #hloop{display:none}
 
 /* titre lu par les lecteurs d'écran : le titre visible vit dans les bandes */
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
@@ -261,8 +303,6 @@ section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
    sur grand écran. Le panneau passe au noir pour que la bande latérale disparaisse. */
 .sig--v{background:#000}
 .sig__v{width:100%;height:100%;object-fit:cover;object-position:center 48%;background:#000}
-/* la broche est dans le tiers haut du cadre : sans ce recadrage on ne voit que la salade */
-.sig__bg img.sig__im--adana{object-position:center 58%}
 @media(min-width:62rem){
   .sig__v{object-fit:contain;object-position:78% center}
 }
@@ -278,7 +318,8 @@ section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
   background:
     linear-gradient(180deg,rgba(20,18,21,.62) 0%,rgba(20,18,21,.10) 34%,rgba(20,18,21,.55) 78%,rgba(20,18,21,.93) 100%),
     linear-gradient(90deg,rgba(20,18,21,.92) 0%,rgba(20,18,21,.54) 40%,rgba(20,18,21,0) 76%)}
-.sig__in{position:relative;z-index:2;width:100%;padding-block:clamp(2.6rem,7vw,5rem)}
+.sig__in{position:relative;z-index:2;width:100%;
+  padding-block:clamp(2.6rem,7vw,5rem) calc(clamp(2.6rem,7vw,5rem) + var(--mbar))}
 .sig__k{font-size:.67rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ember);font-weight:500}
 .sig h2{font-size:clamp(2.6rem,7.5vw,5.4rem);margin-top:.12em;line-height:.95}
 .sig__d{color:var(--muted);margin-top:.9em;max-width:38ch;font-size:clamp(.98rem,1.6vw,1.14rem)}
@@ -289,7 +330,7 @@ section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
 /* ---------- commander direct ---------- */
 .direct{background:linear-gradient(165deg,var(--ink-2) 0%,var(--ink) 100%);border-block:1px solid var(--line)}
 .direct__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:1.1rem;margin-top:2rem}
-.card{border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;background:rgba(245,237,228,.022);
+.card{border:1px solid var(--line);border-radius:var(--r);padding:1.7rem;background:var(--card);
   transition:border-color .25s,transform .25s,background-color .25s}
 .card:hover{border-color:var(--ember);transform:translateY(-3px);background:rgba(226,98,44,.06)}
 .card__ic{width:2.7rem;height:2.7rem;border:1px solid var(--line);border-radius:50%;
@@ -321,13 +362,13 @@ section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
 .menu-fig img{width:100%;aspect-ratio:15/8;object-fit:cover;object-position:center}
 .dishes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:0 3rem}
 .dish{display:flex;align-items:flex-start;gap:.95rem;padding:.8rem 0;
-  border-bottom:1px solid rgba(201,162,39,.13)}
+  border-bottom:1px solid var(--line-soft)}
 .dish__im{width:3.4rem;height:3.4rem;flex:none;object-fit:cover;border-radius:3px;
   margin-top:.2rem;filter:saturate(1.04)}
 .dish__main{flex:1;min-width:0}
 .dish__top{display:flex;align-items:baseline;gap:.7rem}
 .dish__nm{font-weight:500;letter-spacing:.01em}
-.dish__ln{flex:1;border-bottom:1px dotted rgba(201,162,39,.3);transform:translateY(-4px);min-width:1rem}
+.dish__ln{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px);min-width:1rem}
 .dish__pr{font-family:var(--display);font-size:1.18rem;font-weight:600;color:var(--brass);white-space:nowrap}
 .dish__fr{font-size:.83rem;color:var(--muted);font-style:italic;margin-top:.1rem}
 .tags{display:flex;flex-wrap:wrap;gap:.5rem}
@@ -354,7 +395,7 @@ section{padding:clamp(3.5rem,9vw,6.5rem) 0;position:relative}
 .score__c{font-size:.85rem;color:var(--muted);margin-top:.3rem}
 .avis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr));gap:1.1rem}
 .avis figure{margin:0;border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;
-  display:flex;flex-direction:column;background:rgba(245,237,228,.02)}
+  display:flex;flex-direction:column;background:var(--card)}
 .avis .st{color:var(--ember);font-size:.8rem;letter-spacing:.15em;margin-bottom:.9em}
 .avis blockquote{margin:0;flex:1;font-family:var(--display);font-size:1.15rem;line-height:1.5;font-style:italic}
 .avis figcaption{margin-top:1.3em;padding-top:1em;border-top:1px solid var(--line);font-size:.76rem;
@@ -553,30 +594,27 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 <!-- ============ HÉROS ============ -->
 <section class="hero" aria-label="Kebab Papillon">
   <div class="stage">
-    <div class="poster" aria-hidden="true"></div>
-    <video id="scrub" preload="none" muted playsinline aria-hidden="true" tabindex="-1"></video>
-    <video id="hloop" preload="none" muted playsinline loop aria-hidden="true" tabindex="-1"></video>
+    <div class="door" aria-hidden="true">
+      <video class="door__v" id="entree" muted playsinline preload="none" tabindex="-1"></video>
+      <div class="door__end"></div>
+      <div class="door__veil"></div>
+    </div>
     <div class="scrim" aria-hidden="true"></div>
-
-    <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-dasharray="126" style="stroke-dashoffset:var(--ld,126)"/>
-    </svg>
 
     <h1 class="sr">Kebab Papillon, cuisine familiale turque, 8 rue Mouffetard, Paris 5<sup>e</sup></h1>
 
     <div class="beats wrap">
 
-      <div class="beat" data-a="0" data-b="0.30">
+      <div class="beat" data-a="0" data-b="0.26">
         <p class="kick" data-fr="8 rue Mouffetard · Paris 5ᵉ" data-en="8 rue Mouffetard · Paris 5th">8 rue Mouffetard · Paris 5<sup>e</sup></p>
         <p class="h" data-fr="Le kebab qu’on <em>prépare devant vous.</em>" data-en="The kebab we <em>cook in front of you.</em>">Le kebab qu’on <em>prépare devant vous.</em></p>
       </div>
 
-      <div class="beat" data-a="0.34" data-b="0.62">
+      <div class="beat" data-a="0.70" data-b="0.84">
         <p class="h" data-fr="Cuisine familiale turque, à deux pas de la Sorbonne." data-en="Turkish home cooking, a short walk from the Sorbonne.">Cuisine familiale turque, à deux pas de la Sorbonne.</p>
       </div>
 
-      <div class="beat" data-a="0.66" data-b="1">
+      <div class="beat" data-a="0.84" data-b="1">
         <p class="h" data-fr="Ouvert jusqu’à 2h le vendredi et le samedi." data-en="Open until 2am on Friday and Saturday.">Ouvert jusqu’à 2h le vendredi et le samedi.</p>
         <p class="lede" data-fr="Grillades, mezzés et baklava préparés sur place. À manger ici, à emporter ou en traiteur." data-en="Grills, mezze and baklava prepared on site. Eat in, take away or catering.">Grillades, mezzés et baklava préparés sur place. À manger ici, à emporter ou en traiteur.</p>
         <div class="row">
@@ -621,8 +659,8 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 
   <article class="sig sig--v">
     <div class="sig__bg">
-      <video class="sig__v" poster="assets/doner-poster.jpg" muted playsinline loop preload="none"
-             aria-hidden="true" tabindex="-1" data-src="assets/doner-loop.mp4"></video>
+      <video class="sig__v" poster="assets/broche.jpg" muted playsinline loop preload="none"
+             aria-hidden="true" tabindex="-1" data-src="assets/broche.mp4"></video>
     </div>
     <div class="sig__in wrap">
       <p class="sig__k" data-fr="01 · Le classique" data-en="01 · The classic">01 · Le classique</p>
@@ -636,16 +674,16 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     </div>
   </article>
 
-  <article class="sig">
+  <article class="sig sig--pose">
     <div class="sig__bg">
-      <img class="sig__im--adana" src="img/adana-assiette.webp" width="1046" height="558" alt="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites et salade." data-alt-fr="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites et salade." data-alt-en="Adana platter: two charcoal-grilled skewers, bulgur, fries and salad." loading="lazy" decoding="async" srcset="img/adana-assiette-sm.webp 900w, img/adana-assiette.webp 1046w" sizes="100vw">
+      <img src="img/adana.webp" width="1000" height="1251" alt="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites, salade et pain." data-alt-fr="Assiette d’adana : deux brochettes grillées au charbon, boulgour, frites, salade et pain." data-alt-en="Adana platter: two charcoal-grilled skewers, bulgur, fries, salad and bread." loading="lazy" decoding="async" srcset="img/adana-sm.webp 640w, img/adana.webp 1000w" sizes="100vw">
     </div>
     <div class="sig__in wrap">
       <p class="sig__k" data-fr="02 · Le pilier" data-en="02 · The staple">02 · Le pilier</p>
       <h2>Adana</h2>
       <p class="sig__d" data-fr="Viande hachée épicée, façonnée à la main et grillée au charbon. En sandwich ou en assiette, avec boulgour et salade." data-en="Spiced minced meat, shaped by hand and grilled over charcoal. As a sandwich or a plate, with bulgur and salad.">Viande hachée épicée, façonnée à la main et grillée au charbon. En sandwich ou en assiette, avec boulgour et salade.</p>
-      <p class="sig__p">9,00 €</p>
-      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20adana%20(9%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
+      <p class="sig__p" data-fr="Sandwich 9,00 €" data-en="Sandwich 9,00 €">Sandwich 9,00 €</p>
+      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20sandwich%20adana%20(9%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
         <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
         <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
       </a>
@@ -654,7 +692,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 
   <article class="sig sig--pose">
     <div class="sig__bg">
-      <img src="img/p-lahmacun.webp" width="1100" height="1427" alt="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-fr="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-en="Lahmacun out of the oven: thin flatbread topped with minced meat, tomato and parsley." loading="lazy" decoding="async">
+      <img src="img/p-lahmacun.webp" width="1000" height="1250" alt="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-fr="Lahmacun sortant du four : galette fine couverte de viande hachée, tomate et persil." data-alt-en="Lahmacun out of the oven: thin flatbread topped with minced meat, tomato and parsley." loading="lazy" decoding="async" srcset="img/p-lahmacun-sm.webp 640w, img/p-lahmacun.webp 1000w" sizes="100vw">
     </div>
     <div class="sig__in wrap">
       <p class="sig__k" data-fr="03 · La galette" data-en="03 · The flatbread">03 · La galette</p>
@@ -670,7 +708,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 
   <article class="sig sig--pose">
     <div class="sig__bg">
-      <img src="img/p-kumpir.webp" width="1100" height="1013" alt="Kumpir : pomme de terre au four garnie de maïs, betterave, chou rouge et sauces." data-alt-fr="Kumpir : pomme de terre au four garnie de maïs, betterave, chou rouge et sauces." data-alt-en="Kumpir: oven-baked potato topped with corn, beetroot, red cabbage and sauces." loading="lazy" decoding="async">
+      <img src="img/kumpir.webp" width="1000" height="1250" alt="Kumpir : pomme de terre au four garnie de maïs, kısır, cornichon, betterave, chou rouge et sauces." data-alt-fr="Kumpir : pomme de terre au four garnie de maïs, kısır, cornichon, betterave, chou rouge et sauces." data-alt-en="Kumpir: oven-baked potato topped with corn, kısır, gherkin, beetroot, red cabbage and sauces." loading="lazy" decoding="async" srcset="img/kumpir-sm.webp 640w, img/kumpir.webp 1000w" sizes="100vw">
     </div>
     <div class="sig__in wrap">
       <p class="sig__k" data-fr="04 · La spécialité" data-en="04 · The specialty">04 · La spécialité</p>
@@ -684,46 +722,16 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     </div>
   </article>
 
-  <article class="sig sig--pose">
-    <div class="sig__bg">
-      <img src="img/p-cigkofte.webp" width="1100" height="1198" alt="Çiğ köfte : boulettes de boulgour épicé sur salade, avec citron et tomate." data-alt-fr="Çiğ köfte : boulettes de boulgour épicé sur salade, avec citron et tomate." data-alt-en="Çiğ köfte: spiced bulgur meatballs on salad, with lemon and tomato." loading="lazy" decoding="async">
-    </div>
-    <div class="sig__in wrap">
-      <p class="sig__k" data-fr="05 · L’entrée" data-en="05 · The starter">05 · L’entrée</p>
-      <h2 data-fr="Çiğ köfte" data-en="Çiğ köfte">Çiğ köfte</h2>
-      <p class="sig__d" data-fr="Boulgour fin pétri longuement aux épices, sans viande crue. Servi frais sur salade, avec du citron. Six pièces." data-en="Fine bulgur kneaded at length with spices, no raw meat. Served cool on salad, with lemon. Six pieces.">Boulgour fin pétri longuement aux épices, sans viande crue. Servi frais sur salade, avec du citron. Six pièces.</p>
-      <p class="sig__p">4,00 €</p>
-      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20des%20%C3%A7i%C4%9F%20k%C3%B6fte%20(4%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
-        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
-        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
-      </a>
-    </div>
-  </article>
+
 
   <article class="sig sig--pose">
     <div class="sig__bg">
-      <img src="img/p-mezze.webp" width="1100" height="1257" alt="Plateau de mezzés sur planche : çiğ köfte, cigares au fromage, caviar d’aubergine, houmous, tzatziki et salade." data-alt-fr="Plateau de mezzés sur planche : çiğ köfte, cigares au fromage, caviar d’aubergine, houmous, tzatziki et salade." data-alt-en="Mezze board: çiğ köfte, cheese cigars, aubergine caviar, houmous, tzatziki and salad." loading="lazy" decoding="async">
+      <img src="img/kunefe.webp" width="800" height="1000" alt="Künefe : cheveux d’ange dorés, fromage fondant qui file et pistache concassée." data-alt-fr="Künefe : cheveux d’ange dorés, fromage fondant qui file et pistache concassée." data-alt-en="Künefe: golden kadayıf pastry, stretching melted cheese and crushed pistachio." loading="lazy" decoding="async" srcset="img/kunefe-sm.webp 560w, img/kunefe.webp 800w" sizes="100vw">
     </div>
     <div class="sig__in wrap">
-      <p class="sig__k" data-fr="06 · Le partage" data-en="06 · To share">06 · Le partage</p>
-      <h2 data-fr="Mezzés" data-en="Mezze">Mezzés</h2>
-      <p class="sig__d" data-fr="Houmous, caviar d’aubergine, tzatziki, kısır et cigares au fromage. Froids et chauds, sur un plateau, avec du pain chaud." data-en="Houmous, aubergine caviar, tzatziki, kısır and cheese cigars. Cold and hot, on a platter, with warm bread.">Houmous, caviar d’aubergine, tzatziki, kısır et cigares au fromage. Froids et chauds, sur un plateau, avec du pain chaud.</p>
-      <p class="sig__p" data-fr="À partager" data-en="To share">À partager</p>
-      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20plateau%20de%20mezz%C3%A9s." target="_blank" rel="noopener">
-        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
-        <span data-fr="Commander ce plateau" data-en="Order this platter">Commander ce plateau</span>
-      </a>
-    </div>
-  </article>
-
-  <article class="sig">
-    <div class="sig__bg">
-      <img src="img/kunefe.webp" width="1360" height="766" alt="Künefe : cheveux d’ange dorés au fromage fondant, servis brûlants." data-alt-fr="Künefe : cheveux d’ange dorés au fromage fondant, servis brûlants." data-alt-en="Künefe: golden kadayıf pastry with melting cheese, served scalding hot." loading="lazy" decoding="async" srcset="img/kunefe-sm.webp 900w, img/kunefe.webp 1360w" sizes="100vw">
-    </div>
-    <div class="sig__in wrap">
-      <p class="sig__k" data-fr="07 · Le dessert chaud" data-en="07 · The hot dessert">07 · Le dessert chaud</p>
+      <p class="sig__k" data-fr="05 · La fin" data-en="05 · The finish">05 · La fin</p>
       <h2>Künefe</h2>
-      <p class="sig__d" data-fr="Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup." data-en="Kadayıf pastry and melting cheese, baked to order and served scalding hot. It takes a few minutes, and it is worth it.">Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup.</p>
+      <p class="sig__d" data-fr="Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup." data-en="Kadayıf pastry and melting cheese, baked to order and served scalding hot. It takes a few minutes, and it’s worth it.">Cheveux d’ange et fromage fondant, cuits à la commande et servis brûlants. Il faut l’attendre quelques minutes, ça vaut le coup.</p>
       <p class="sig__p">7,00 €</p>
       <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20un%20k%C3%BCnefe%20(7%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
         <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
@@ -732,21 +740,6 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     </div>
   </article>
 
-  <article class="sig">
-    <div class="sig__bg">
-      <img src="img/baklava2.webp" width="1800" height="960" alt="Plateau de baklava maison recouvert de pistache concassée." data-alt-fr="Plateau de baklava maison recouvert de pistache concassée." data-alt-en="Tray of house baklava covered with crushed pistachio." loading="lazy" decoding="async" srcset="img/baklava2-sm.webp 900w, img/baklava2.webp 1800w" sizes="100vw">
-    </div>
-    <div class="sig__in wrap">
-      <p class="sig__k" data-fr="08 · La fin" data-en="08 · The finish">08 · La fin</p>
-      <h2>Baklava</h2>
-      <p class="sig__d" data-fr="Feuilletage doré, sirop léger et pistache concassée. Préparé en plateau, découpé devant vous." data-en="Golden layers, light syrup and crushed pistachio. Made by the tray, cut in front of you.">Feuilletage doré, sirop léger et pistache concassée. Préparé en plateau, découpé devant vous.</p>
-      <p class="sig__p">4,00 €</p>
-      <a class="btn btn--ember" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20des%20baklava%20(4%2C00%20%E2%82%AC)." target="_blank" rel="noopener">
-        <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>
-        <span data-fr="Commander ce plat" data-en="Order this dish">Commander ce plat</span>
-      </a>
-    </div>
-  </article>
 
 </section>
 
@@ -763,7 +756,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
       <article class="card">
         <span class="card__ic"><svg aria-hidden="true"><use href="#i-bag"/></svg></span>
         <h3 data-fr="À emporter" data-en="Takeaway">À emporter</h3>
-        <p data-fr="Dites-nous ce que vous voulez et l’heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus." data-en="Tell us what you want and when. We prepare it, you pick it up. No queue, no extra fee.">Dites-nous ce que vous voulez et l’heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus.</p>
+        <p data-fr="Dites-nous ce que vous voulez et pour quelle heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus." data-en="Tell us what you want and when. We prepare it, you pick it up. No queue, no extra fee.">Dites-nous ce que vous voulez et pour quelle heure. On prépare, vous passez prendre. Pas d’attente, pas de frais en plus.</p>
         <a class="btn btn--wa" href="https://wa.me/33667053658?text=Bonjour%2C%20je%20voudrais%20commander%20%C3%A0%20emporter." target="_blank" rel="noopener">
           <svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp
         </a>
@@ -799,7 +792,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 </section>
 
 <!-- ============ LA CARTE ============ -->
-<section id="carte">
+<section id="carte" class="clair">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow" data-fr="La carte" data-en="The menu">La carte</p>
@@ -939,7 +932,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
       </div>
       <p class="note">
         <svg aria-hidden="true"><use href="#i-info"/></svg>
-        <span data-fr="Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €" data-en="Apéro deal: mezze platter + beer or 1/4 carafe + fries · €13.00">Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €</span>
+        <span data-fr="Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €" data-en="Apéro deal: mezze platter + beer or 1/4 carafe + fries · 13,00 €">Formule apéro : plateau de mezzés + bière ou 1/4 de pichet + frites · 13,00 €</span>
       </p>
     </div>
 
@@ -974,11 +967,11 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     <div class="menu-group rv">
       <div class="menu-group__head"><h3 data-fr="Boissons" data-en="Drinks">Boissons</h3><span></span></div>
       <div class="tags rv--stagger">
-        <span data-fr="Canette 33 cl · 2,00 €" data-en="Can 33cl · €2.00">Canette 33 cl · 2,00 €</span>
-        <span data-fr="Bières (Efes, Heineken) · 3,80 €" data-en="Beers (Efes, Heineken) · €3.80">Bières (Efes, Heineken) · 3,80 €</span>
-        <span data-fr="Verre de vin 12 cl · 2,70 €" data-en="Glass of wine 12cl · €2.70">Verre de vin 12 cl · 2,70 €</span>
-        <span data-fr="1/4 de pichet · 3,90 €" data-en="1/4 carafe · €3.90">1/4 de pichet · 3,90 €</span>
-        <span data-fr="Vins turcs Lâl / Yakut · 6,30 €" data-en="Turkish wines Lâl / Yakut · €6.30">Vins turcs Lâl / Yakut · 6,30 €</span>
+        <span data-fr="Canette 33 cl · 2,00 €" data-en="Can 33cl · 2,00 €">Canette 33 cl · 2,00 €</span>
+        <span data-fr="Bières (Efes, Heineken) · 3,80 €" data-en="Beers (Efes, Heineken) · 3,80 €">Bières (Efes, Heineken) · 3,80 €</span>
+        <span data-fr="Verre de vin 12 cl · 2,70 €" data-en="Glass of wine 12cl · 2,70 €">Verre de vin 12 cl · 2,70 €</span>
+        <span data-fr="1/4 de pichet · 3,90 €" data-en="1/4 carafe · 3,90 €">1/4 de pichet · 3,90 €</span>
+        <span data-fr="Vins turcs Lâl / Yakut · 6,30 €" data-en="Turkish wines Lâl / Yakut · 6,30 €">Vins turcs Lâl / Yakut · 6,30 €</span>
       </div>
       <p class="note">
         <svg aria-hidden="true"><use href="#i-info"/></svg>
@@ -1028,11 +1021,11 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
       <figcaption><span class="shot__nm" data-fr="Assiette kebab" data-en="Kebab platter">Assiette kebab</span><span class="shot__ln"></span></figcaption>
     </figure>
     <figure class="shot">
-      <img src="img/p-assiette-poulet.webp" width="900" height="818" alt="Assiette poulet : morceaux grillés, frites, boulgour et salade." data-alt-fr="Assiette poulet : morceaux grillés, frites, boulgour et salade." data-alt-en="Chicken platter: grilled pieces, fries, bulgur and salad." loading="lazy" decoding="async">
+      <img src="img/as-poulet.webp" width="900" height="1125" alt="Assiette de poulet : émincé mariné, frites, boulgour, crudités et sauce blanche." data-alt-fr="Assiette de poulet : émincé mariné, frites, boulgour, crudités et sauce blanche." data-alt-en="Chicken platter: marinated chicken, fries, bulgur, fresh vegetables and white sauce." loading="lazy" decoding="async" srcset="img/as-poulet-sm.webp 600w, img/as-poulet.webp 900w" sizes="100vw">
       <figcaption><span class="shot__nm" data-fr="Assiette poulet" data-en="Chicken platter">Assiette poulet</span><span class="shot__ln"></span></figcaption>
     </figure>
     <figure class="shot">
-      <img src="img/p-assiette-mixte.webp" width="900" height="818" alt="Assiette grillade mixte : brochette, morceaux grillés, boulgour et salade." data-alt-fr="Assiette grillade mixte : brochette, morceaux grillés, boulgour et salade." data-alt-en="Mixed grill platter: skewer, grilled pieces, bulgur and salad." loading="lazy" decoding="async">
+      <img src="img/mixte.webp" width="1000" height="1251" alt="Assiette grillade mixte sur planche ovale : brochettes, döner, boulgour, mezzés et salades." data-alt-fr="Assiette grillade mixte sur planche ovale : brochettes, döner, boulgour, mezzés et salades." data-alt-en="Mixed grill platter on an oval board: skewers, döner, bulgur, mezze and salads." loading="lazy" decoding="async" srcset="img/mixte-sm.webp 640w, img/mixte.webp 1000w" sizes="100vw">
       <figcaption><span class="shot__nm" data-fr="Grillade mixte" data-en="Mixed grill">Grillade mixte</span><span class="shot__ln"></span></figcaption>
     </figure>
   </div>
@@ -1043,7 +1036,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
   <div class="wrap story__grid rv">
     <div>
       <p class="eyebrow" data-fr="La maison" data-en="The place">La maison</p>
-      <h2 data-fr="Tout est préparé devant vous" data-en="Everything is cooked in front of you">Tout est préparé devant vous</h2>
+      <h2 data-fr="Tout est préparé devant vous" data-en="Everything is made in front of you">Tout est préparé devant vous</h2>
       <p class="orn" aria-hidden="true"><svg><use href="#i-papillon"/></svg></p>
       <p style="color:var(--muted);margin-top:1.2em" data-fr="Pas de cuisine cachée au fond : la broche tourne à vue, les légumes sont coupés du jour et chaque sandwich est monté sous vos yeux. C’est ce que nos clients racontent le plus souvent." data-en="No hidden kitchen at the back: the spit turns in plain sight, the vegetables are cut fresh each day and every sandwich is built in front of you. It’s what our guests mention most.">Pas de cuisine cachée au fond : la broche tourne à vue, les légumes sont coupés du jour et chaque sandwich est monté sous vos yeux. C’est ce que nos clients racontent le plus souvent.</p>
       <p style="color:var(--muted);margin-top:.9em" data-fr="Les desserts aussi sont faits maison : baklava, künefe, tiramisu et cheesecake." data-en="The desserts are made in-house too: baklava, künefe, tiramisu and cheesecake.">Les desserts aussi sont faits maison : baklava, künefe, tiramisu et cheesecake.</p>
@@ -1058,7 +1051,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
 </section>
 
 <!-- ============ AVIS ============ -->
-<section id="avis">
+<section id="avis" class="clair">
   <div class="wrap">
     <div class="head rv">
       <p class="eyebrow" data-fr="Les avis" data-en="Reviews">Les avis</p>
@@ -1215,7 +1208,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
   "description":"Cuisine familiale turque rue Mouffetard : kebab, adana, mezzés et baklava préparés sur place. Sur place, à emporter et traiteur.",
   "servesCuisine":["Turque","Méditerranéenne","Kebab"],
   "url":"https://g-b-l-m.github.io/kebab-papillon/",
-  "image":"https://g-b-l-m.github.io/kebab-papillon/assets/hero-poster.jpg",
+  "image":"https://g-b-l-m.github.io/kebab-papillon/assets/entree-poster.webp",
   "telephone":"+33667053658",
   "priceRange":"€",
   "currenciesAccepted":"EUR",
@@ -1512,115 +1505,116 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     });
   },{rootMargin:'0px 0px -8% 0px',threshold:.06});
   Array.prototype.forEach.call(items,function(el){io.observe(el)});
+
+  /* Un lien d'ancre saute d'un écran à l'autre en une seule image : l'observateur
+     n'y voit alors aucun passage et la section visée reste en blanc — c'est ce
+     qui arrivait en cliquant sur « La carte ». Ce filet montre tout de suite ce
+     qui est à l'écran, au chargement comme au changement d'ancre. */
+  function revealVisible(){
+    Array.prototype.forEach.call(document.querySelectorAll('.rv:not(.is-in),.rv--stagger:not(.is-in)'),function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top>=window.innerHeight||r.bottom<=0) return;
+      el.classList.add('is-in');
+      if(el.classList.contains('rv--stagger'))
+        Array.prototype.forEach.call(el.children,function(c){c.classList.add('is-in')});
+      io.unobserve(el);
+    });
+  }
+  /* Le saut d'ancre déplace la page dans la même image que le changement de
+     hash : on repasse trois fois, le temps que la mise en page se pose. */
+  window.addEventListener('hashchange',function(){
+    revealVisible(); setTimeout(revealVisible,80); setTimeout(revealVisible,320);
+  });
+  window.addEventListener('load',revealVisible);
+  if(location.hash) setTimeout(revealVisible,120);
+  /* Cliquer deux fois sur la même ancre ne rejoue pas hashchange : on écoute
+     donc aussi le clic lui-même, sinon un visiteur qui ne fait pas défiler
+     après le clic reste devant une section vide. */
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(a) setTimeout(revealVisible,90);
+  },true);
+  /* Dernier filet, à peu de frais : un balayage toutes les 200 ms pendant qu'on
+     défile. Le sélecteur ne retient que ce qui n'est pas encore montré, donc il
+     ne coûte plus rien une fois la page parcourue. */
+  var revTick=0;
+  window.addEventListener('scroll',function(){
+    if(revTick) return;
+    revTick=setTimeout(function(){ revTick=0; revealVisible(); },200);
+  },{passive:true});
 })();
 </script>
 
 <script>
 /* ==========================================================
-   HÉROS : trois mises en scène, une seule par visiteur
-   scrub  : grand écran, le feu suit le défilement
-   loop   : téléphone, boucle silencieuse (iOS ne cherche pas d'image de façon fiable)
-   still  : mouvement réduit, l'affiche seule, rien ne descend
+   LE HÉROS — on entre par la porte
+   Deux mises en scène, une seule par visiteur :
+   traversée : le défilement fait franchir la porte du 8 rue Mouffetard
+   fixe     : mouvement réduit, la photo seule, tout le texte déjà posé
+   Le JS n'écrit que trois nombres sur la scène : --z (l'avancée, 0 sur le
+   trottoir, 1 à l'intérieur), --veil et --end. Toute la mise en scène —
+   échelles, masque, barème du téléphone — vit dans la feuille de style.
    ========================================================== */
 (function(){
-  var SCRUB_URL='assets/hero-scrub.mp4', SCRUB_BYTES=4489102;
-  var LOOP_URL='assets/hero-mobile.mp4';
-  var POSTER_WIDE='assets/hero-poster.jpg', POSTER_TALL='assets/hero-poster-mobile.jpg';
+  var FILM=['assets/entree.mp4','assets/entree-mobile.mp4'];
 
   var heroEl=document.querySelector('.hero');
   if(!heroEl) return;
   var stage=heroEl.querySelector('.stage');
-  var poster=heroEl.querySelector('.poster');
-  var video=document.getElementById('scrub');
-  var loopEl=document.getElementById('hloop');
-  var ring=heroEl.querySelector('.ring circle');
   var chev=heroEl.querySelector('.chev');
   var bands=[].slice.call(heroEl.querySelectorAll('.beat')).map(function(el){
     return {el:el,a:parseFloat(el.dataset.a),b:parseFloat(el.dataset.b),op:-1,k:-1};
   });
 
   var Q_REDUCED='(prefers-reduced-motion: reduce)';
-  /* une seule correspondance suffit : ce n'est pas un écran à défilement image par image.
-     La quatrième ligne compte : un téléphone couché passe tous les tests de largeur
-     mais n'a aucune hauteur pour le parcours. */
-  var Q_SMALL=[
-    '(max-width: 720px)',
-    '(orientation: portrait) and (max-width: 1024px)',
-    '(orientation: portrait) and (pointer: coarse)',
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)'
-  ];
+  var Q_SMALL='(max-width: 47.5rem)';
+  var Q_MID='(min-width: 47.5rem) and (max-width: 62rem)';
   var mode=null;
 
-  function isSmall(){
-    for(var i=0;i<Q_SMALL.length;i++) if(matchMedia(Q_SMALL[i]).matches) return true;
-    return false;
-  }
-  /* l'affiche suit la forme de l'écran, pas le mode : en mode fixe aucun film ne
-     descend, et un grand écran recevrait sinon le cadrage vertical du téléphone */
-  function paintPoster(){
-    poster.style.backgroundImage="url('"+(isSmall()?POSTER_TALL:POSTER_WIDE)+"')";
-  }
-
-  /* ---- le blob en flux, derrière un anneau honnête ----
-     Certains hébergeurs ne servent pas les requêtes partielles : sans blob,
-     chaque recherche d'image retombe à zéro et le défilement ne fait rien. */
-  var started=false;
-  function startFetch(){ if(started) return; started=true; loadBlob().catch(failVideo); }
-  function posterRace(){
-    var img=new Image();
-    img.onload=startFetch; img.onerror=startFetch;
-    img.src=isSmall()?POSTER_TALL:POSTER_WIDE;
-    setTimeout(startFetch,4000);
-  }
-  function loadBlob(){
-    var ctrl=new AbortController();
-    var watchdog=setTimeout(function(){ctrl.abort()},20000);
-    return fetch(SCRUB_URL,{signal:ctrl.signal}).then(function(res){
-      if(!res.ok||!res.body) throw new Error('no body');
-      var total=Number(res.headers.get('Content-Length'))||SCRUB_BYTES;
-      var reader=res.body.getReader(),chunks=[],got=0,last=0;
-      return (function pump(){
-        return reader.read().then(function(r){
-          if(r.done) return;
-          clearTimeout(watchdog);
-          watchdog=setTimeout(function(){ctrl.abort()},20000);
-          chunks.push(r.value); got+=r.value.length;
-          var frac=Math.min(1,got/total),now=performance.now();
-          if(now-last>100||frac===1){
-            last=now;
-            ring.style.setProperty('--ld',Math.round(126*(1-frac)));
-          }
-          return pump();
-        });
-      })().then(function(){
-        clearTimeout(watchdog);
-        ring.style.setProperty('--ld',0);
-        video.src=URL.createObjectURL(new Blob(chunks));
-        video.load();
-        video.addEventListener('canplay',function(){
-          requestSeek(progress()*video.duration);
-          stage.classList.add('video-ready');
-        },{once:true});
-      });
+  /* Le film descend en un seul morceau, puis on le lit depuis la mémoire.
+     Deux raisons : un hébergeur qui ne sert pas les requêtes partielles ferait
+     retomber chaque recherche à zéro, et une recherche sur un flux distant
+     coûte un aller-retour réseau à chaque image. */
+  var film=document.getElementById('entree'), filmURL=null, asked=false;
+  function armFilm(){
+    var want=matchMedia(Q_SMALL).matches?FILM[1]:FILM[0];
+    if(asked===want) return;
+    asked=want;
+    fetch(want).then(function(res){
+      if(!res.ok) throw new Error('film');
+      return res.blob();
+    }).then(function(b){
+      if(filmURL) URL.revokeObjectURL(filmURL);
+      filmURL=URL.createObjectURL(b);
+      film.src=filmURL;
+      film.load();
+      film.addEventListener('loadeddata',function(){
+        stage.classList.add('door-ready');
+        seek(shown);
+      },{once:true});
+    }).catch(function(){
+      /* pas de film : l'affiche reste, et le héros redevient une mise en page
+         posée plutôt que quatre écrans de défilement sur une image fixe */
+      mode='still'; document.body.dataset.hero='still';
+      releaseBands(); releaseDoor();
     });
   }
-  /* Le film n'arrive pas (connexion de cave, fichier absent) : on ne laisse pas
-     quatre écrans de défilement vide sur une affiche fixe. On passe à la mise en
-     page posée, qui est complète à elle seule. */
-  function failVideo(){
-    stage.classList.add('video-failed');
-    if(mode==='scrub'){
-      teardown('scrub');
-      mode='still';
-      document.body.dataset.hero='still';
-    }
+  /* une recherche à la fois : deux en vol et le décodeur abandonne la première */
+  var seekBusy=false,pendingT=null;
+  function seek(p){
+    if(!film.duration) return;
+    var t=Math.min(film.duration-0.03,smoothstep(p,0,ZOOM_END)*film.duration);
+    if(seekBusy){ pendingT=t; return; }
+    seekBusy=true;
+    try{ film.currentTime=t; }catch(e){ seekBusy=false; }
   }
-  video.addEventListener('error',failVideo);
-  loopEl.addEventListener('error',function(){
-    mode='still'; document.body.dataset.hero='still'; paintPoster();
+  film.addEventListener('seeked',function(){
+    seekBusy=false;
+    if(pendingT!==null){ var t=pendingT; pendingT=null; seekBusy=true; try{ film.currentTime=t; }catch(e){ seekBusy=false; } }
   });
+  film.addEventListener('error',function(){ seekBusy=false; pendingT=null; });
 
-  /* ---- lissage du temps affiché : une boucle rAF qui se repose ---- */
+  /* ---- lissage de l'avancée : une boucle rAF qui se repose ---- */
   var target=0,shown=0,rafId=null,lastTick=0,onScreen=true;
   function tick(now){
     var dt=Math.min(100,now-(lastTick||now));
@@ -1628,7 +1622,7 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     shown+=(target-shown)*(1-Math.pow(1-0.16,dt/16.667));
     if(Math.abs(target-shown)<0.0005){ shown=target; rafId=null; lastTick=0; }
     else rafId=requestAnimationFrame(tick);
-    if(video.duration) requestSeek(shown*video.duration);
+    paintDoor(shown);
     updateBands(shown);
   }
   function progress(){
@@ -1641,22 +1635,31 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
     if(rafId===null&&onScreen) rafId=requestAnimationFrame(tick);
   }
 
-  /* ---- recherches d'image sous écluse : jamais deux en vol ---- */
-  var seekBusy=false,pending=null;
-  function requestSeek(t){
-    if(mode!=='scrub'||!video.duration) return;
-    if(seekBusy){ pending=t; return; }
-    seekBusy=true;
-    try{ video.currentTime=t; }catch(e){ seekBusy=false; }
+  function smoothstep(p,e0,e1){ var t=Math.min(1,Math.max(0,(p-e0)/(e1-e0))); return t*t*(3-2*t); }
+
+  /* ---- la traversée : écriture DOM seulement au changement ----
+     La marche s'arrête avant la fin du parcours : les derniers écrans servent
+     à lire le texte, pas à continuer d'avancer sur une image agrandie. */
+  var ZOOM_END=0.72, zV=-1,zE=-1,zF=-1;
+  function paintDoor(p){
+    seek(p);
+    /* l'image fixe prend le relais juste avant la dernière image du film :
+       le raccord est invisible, c'est le même cadre */
+    var e=smoothstep(p,ZOOM_END-0.04,ZOOM_END);
+    var f=smoothstep(p,ZOOM_END,1);
+    var v=smoothstep(p,ZOOM_END-0.06,0.92)*0.54;
+    if(Math.abs(e-zE)>0.004){ zE=e; stage.style.setProperty('--end',e.toFixed(3)); }
+    if(Math.abs(f-zF)>0.004){ zF=f; stage.style.setProperty('--fin',f.toFixed(3)); }
+    if(Math.abs(v-zV)>0.004){ zV=v; stage.style.setProperty('--veil',v.toFixed(3)); }
   }
-  video.addEventListener('seeked',function(){
-    seekBusy=false;
-    if(pending!==null){ var t=pending; pending=null; requestSeek(t); }
-  });
-  video.addEventListener('error',function(){ seekBusy=false; pending=null; });
+  function releaseDoor(){
+    stage.style.removeProperty('--end');
+    stage.style.removeProperty('--fin');
+    stage.style.removeProperty('--veil');
+    zV=zE=zF=-1;
+  }
 
   /* ---- bandes : écriture DOM seulement au changement ---- */
-  function smoothstep(p,e0,e1){ var t=Math.min(1,Math.max(0,(p-e0)/(e1-e0))); return t*t*(3-2*t); }
   function updateBands(p){
     for(var i=0;i<bands.length;i++){
       var B=bands[i],f=Math.min(0.02,(B.b-B.a)/3);
@@ -1669,17 +1672,23 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
       if(Math.abs(k-B.k)>0.008){ B.k=k; B.el.style.setProperty('--k',k.toFixed(3)); }
     }
     if(chev) chev.style.opacity=String(Math.max(0,1-p*18));
+    var t=0;
+    for(var j=0;j<bands.length;j++) if(bands[j].op>t) t=bands[j].op;
+    if(Math.abs(t-txt)>0.008){ txt=t; stage.style.setProperty('--txt',t.toFixed(3)); }
   }
+  var txt=-1;
   function resetBands(){ for(var i=0;i<bands.length;i++){ bands[i].op=-1; bands[i].k=-1; } }
-  /* Le parcours écrit l'opacité en style en ligne. Si on quitte le mode défilement
-     (une tablette qui pivote, une fenêtre qu'on rétrécit), ces valeurs restent et
-     deux bandes sur trois disparaissent pour de bon. On rend la main au CSS. */
+  /* Le parcours écrit l'opacité en style en ligne. Si on quitte le mode traversée
+     (une tablette qui pivote, un visiteur qui demande moins de mouvement), ces
+     valeurs restent et deux bandes sur trois disparaissent pour de bon. On rend
+     la main au CSS. */
   function releaseBands(){
     for(var i=0;i<bands.length;i++){
       bands[i].el.style.removeProperty('opacity');
       bands[i].el.style.removeProperty('--k');
     }
     if(chev) chev.style.removeProperty('opacity');
+    stage.style.removeProperty('--txt'); txt=-1;
     resetBands();
   }
 
@@ -1700,58 +1709,34 @@ body.motion-off .band img,body.motion-off .chev::after{animation-play-state:paus
   }
 
   /* ---- le mode, décidé en direct ---- */
-  function pickMode(){
-    if(matchMedia(Q_REDUCED).matches) return 'still';
-    return isSmall()?'loop':'scrub';
-  }
-  function teardown(prev){
-    if(prev==='scrub'){
+  function pickMode(){ return matchMedia(Q_REDUCED).matches?'still':'scrub'; }
+  function applyHeroMode(){
+    var next=pickMode();
+    if(next===mode) return;
+    if(mode==='scrub'){
       window.removeEventListener('scroll',heroScroll);
       if(rafId!==null){ cancelAnimationFrame(rafId); rafId=null; }
-      releaseBands();
-    }else if(prev==='loop'){
-      loopEl.pause();
-      loopEl.removeAttribute('src');
-      loopEl.load();            /* une vidéo en pause garde le décodeur : load() le rend */
-      stage.classList.remove('loop-ready');
+      releaseBands(); releaseDoor();
     }
-  }
-  function armScrub(){
+    mode=next;
+    document.body.dataset.hero=mode;
+    armFilm();
+    if(mode!=='scrub') return;
     window.addEventListener('scroll',heroScroll,{passive:true});
     resetBands();
     requestAnimationFrame(loadRamp);
     setTimeout(forceLoaded,1400);
-    posterRace();
     heroScroll();
   }
-  function armLoop(){
-    loopEl.src=LOOP_URL;
-    loopEl.load();
-    var M=window.PAPILLON_MOTION;
-    if(M&&M.register) M.register(loopEl);
-    if(M&&M.off) return;                  /* déjà en pause : on ne relance pas */
-    var p=loopEl.play();
-    if(p&&p.catch) p.catch(function(){          /* iOS en économie d'énergie refuse : on le dit */
-      mode='still'; document.body.dataset.hero='still';
-    });
-    loopEl.addEventListener('playing',function(){ stage.classList.add('loop-ready'); },{once:true});
-  }
-  function applyHeroMode(){
-    var next=pickMode();
-    if(next===mode) return;
-    teardown(mode);
-    mode=next;
-    document.body.dataset.hero=mode;
-    paintPoster();
-    if(mode==='scrub') armScrub();
-    else if(mode==='loop') armLoop();
-  }
   /* les listes restent référencées : une MediaQueryList non retenue perd ses écouteurs */
-  var MQLS=[Q_REDUCED].concat(Q_SMALL).map(function(q){ return matchMedia(q); });
+  var MQLS=[Q_REDUCED,Q_SMALL,Q_MID].map(function(q){ return matchMedia(q); });
   MQLS.forEach(function(m){
     if(m.addEventListener) m.addEventListener('change',applyHeroMode);
     else m.addListener(applyHeroMode);
   });
+  /* la largeur change sans changer de mode : le téléphone et l'écran large
+     n'ont pas le même fichier, il faut redescendre le bon */
+  MQLS[1].addEventListener&&MQLS[1].addEventListener('change',armFilm);
   /* On GARDE la référence : un IntersectionObserver sans référence JS peut être
      ramassé par le GC même avec une cible observée. S'il disparaît après un
      premier appel négatif (page rechargée en cours de page, donc héros hors
